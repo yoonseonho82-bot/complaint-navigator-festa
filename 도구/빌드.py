@@ -42,7 +42,8 @@ def check(d):
             if x["role"] not in roles:
                 errors.append(f"{sid}: 없는 역할 {x['role']}")
             for sc in x.get("scripts", []):
-                if not sc.get("ref"):
+                # 메신저 긴급 문구는 지침 원문이 없어 근거를 표시하지 않는다(결정기록 D-30)
+                if not sc.get("ref") and not sc.get("messenger"):
                     errors.append(f"{sid}: 멘트 '{sc.get('label')}' 근거 없음")
         for k in s.get("after", {}):
             if k not in roles:

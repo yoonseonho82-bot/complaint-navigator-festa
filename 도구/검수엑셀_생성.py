@@ -90,7 +90,7 @@ def main():
                 s["id"], s["channel"], s["name"], s["type"], st["stage"], st["title"], role[st["role"]],
                 numbered(st["actions"]),
                 "\n\n".join(f"[{x['label']}] {x['text']}" for x in scripts),
-                "\n".join(x["ref"] for x in scripts),
+                "\n".join(x.get("ref") or "(메신저 문구: 근거 표시 없음)" for x in scripts),
                 s["ref"],
                 s.get("note", ""),
             ))

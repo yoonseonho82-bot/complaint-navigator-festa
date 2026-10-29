@@ -222,6 +222,12 @@ table.expr .alt span{flex:1}
 .sres .t{font-weight:700}
 .sres .x{display:block;color:var(--sub);font-size:.88rem;margin-top:2px}
 mark{background:#FFE58A;color:inherit}
+.script.msg{background:#EEF7F1;border-left-color:var(--ok)}
+.script.msg .lb{color:var(--ok)}
+.script.msg .hd{flex-wrap:nowrap;align-items:flex-start}
+.script.msg .lb{white-space:nowrap;padding-top:2px}
+.script .mnote{flex:1 1 0;min-width:0;font-size:.84rem;color:var(--sub);padding-top:3px}
+.script.msg .copy{flex:none}
 footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
 footer .in{max-width:1000px;margin:0 auto;padding:14px 18px 22px;color:var(--sub);font-size:.82rem}
 footer p{margin:0 0 6px}
@@ -269,7 +275,7 @@ footer details summary{cursor:pointer;min-height:36px}
  .law{padding:4px 0}
  footer p{margin:0 0 2px}
  footer details{display:none}
- .noprint,.emer,header.top .tools,.roles,.copy,.links,.back,.skip,.toast,.btnrow,.yn,.trail,.rel,.sbox,.faqbox{display:none!important}
+ .noprint,.emer,header.top .tools,.roles,.copy,.links,.back,.skip,.toast,.btnrow,.yn,.trail,.rel,.sbox,.faqbox,.script.msg{display:none!important}
  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
  header.top a.home{color:#000}
  .card,.item,.tpl,.flow .box,.law,.script{break-inside:avoid}
@@ -389,9 +395,17 @@ function home(ch,notice){
 }
 
 // ---------- 상황 ----------
+// {시각}은 화면을 연 지금 시각(시:분)으로 바꿔 보여 주고 복사한다(저장하지 않음)
+const hhmm=()=>{const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+const fill=s=>String(s).replace(/\{시각\}/g,hhmm());
 function scriptBox(x){
+ const text=fill(x.text);
+ if(x.messenger){
+  const m=M.messenger||{};
+  return `<div class="script msg"><div class="hd"><span class="lb">${esc(x.label)}</span>${m.note?`<span class="mnote">${esc(m.note)}</span>`:''}${copyBtn(text,x.label)}</div><p>${esc(text)}</p>${m.hint?`<div class="hint">${esc(m.hint)}</div>`:''}</div>`;
+ }
  const hint=/[○(（~]/.test(x.text)?`<div class="hint">${esc(M.script_hint)}</div>`:'';
- return `<div class="script"><div class="hd"><span class="lb">안내 멘트 · ${esc(x.label)}</span>${copyBtn(x.text,x.label)}</div><p>${esc(x.text)}</p>${hint}${ref(x.ref)}</div>`;
+ return `<div class="script"><div class="hd"><span class="lb">안내 멘트 · ${esc(x.label)}</span>${copyBtn(text,x.label)}</div><p>${esc(text)}</p>${hint}${ref(x.ref)}</div>`;
 }
 function stepCard(x,checkable){
  const mine=x.role===st.role;
@@ -477,7 +491,7 @@ function kit(){
 }
 function templates(hit){
  return backHome()+pageTitle(SHORT.tpl?SHORT.tpl.name:'서식·멘트')+`<p class="lead-text">${esc(M.script_hint)}</p>`+
-  DATA.templates.map(t=>`<div class="tpl${hit===t.id?' hit':''}" id="tpl-${esc(t.id)}"><div class="hd"><h2 style="margin:0;font-size:1.05rem">${esc(t.name)}</h2>${copyBtn(t.text,t.name)}</div><pre>${esc(t.text)}</pre>${ref(t.ref)}</div>`).join('');
+  DATA.templates.map(t=>`<div class="tpl${hit===t.id?' hit':''}" id="tpl-${esc(t.id)}"><div class="hd"><h2 style="margin:0;font-size:1.05rem">${esc(t.name)}</h2>${copyBtn(fill(t.text),t.name)}</div><pre>${esc(fill(t.text))}</pre>${ref(t.ref)}</div>`).join('');
 }
 
 // ---------- 2.0: 질의응답·응대 기본·유형·검색 ----------
@@ -513,9 +527,9 @@ const ORDER=['상황','질의응답','서식·멘트','보호·지원','법적�
 let IDX=null;
 function buildIdx(){
  const L=[],add=(k,t,x,href)=>L.push({k,t,x:String(x).replace(/\s+/g,' ').trim(),href});
- DATA.situations.forEach(s=>add('상황',s.channel+' · '+s.name,[s.signs,s.note||'',...s.steps.flatMap(x=>[x.title,...x.actions,...(x.scripts||[]).map(y=>y.label+' '+y.text)]),...Object.values(s.after||{}).flat()].join(' '),sitHref(s)));
+ DATA.situations.forEach(s=>add('상황',s.channel+' · '+s.name,[s.signs,s.note||'',...s.steps.flatMap(x=>[x.title,...x.actions,...(x.scripts||[]).map(y=>y.label+' '+fill(y.text))]),...Object.values(s.after||{}).flat()].join(' '),sitHref(s)));
  FAQ.forEach(f=>add('질의응답',f.q,[...f.a,...(f.scripts||[]).map(y=>y.text)].join(' '),'#faq/'+encodeURIComponent(f.id)));
- DATA.templates.forEach(t=>add('서식·멘트',t.name,t.text,'#tpl/'+encodeURIComponent(t.id)));
+ DATA.templates.forEach(t=>add('서식·멘트',t.name,fill(t.text),'#tpl/'+encodeURIComponent(t.id)));
  DATA.support.forEach(x=>add('보호·지원',x.item,x.content,'#support'));
  const k=DATA.complaint_kit;k.procedure.forEach(p=>add('법적대응 준비',p.step,p.who+' '+p.what,'#kit'));add('법적대응 준비','증거 체크리스트',k.evidence.join(' '),'#kit');k.cautions.forEach(c=>add('법적대응 준비','유의사항',c,'#kit'));
  const rc=DATA.repeat_check;add('반복민원 종결 판단','민원처리법 제23조',rc.law+' '+rc.questions.map(q=>q.text+' '+(q.help||'')).join(' '),'#repeat');rc.stages.forEach(s=>add('반복민원 종결 판단',s.stage+' '+s.name,s.who+' '+s.when+' '+s.steps.map(x=>x.text).join(' '),'#repeat'));

@@ -140,6 +140,13 @@ async function run(){
  let bad2=[];for(const w of ['녹음','고소','휴게','장애인']){await go('#search/'+encodeURIComponent(w));for(const a of qa('#sres a').slice(0,8)){const h=a.getAttribute('href');await go(h);if(q('.notice'))bad2.push(w+'→'+h);await go('#search/'+encodeURIComponent(w))}}
  log(bad2.length===0,'검색 결과 링크 끊김 없음 '+bad2.join(' '));
 
+ // 메신저로 알리기
+ for(const s of DATA.situations.filter(s=>s.steps.some(x=>(x.scripts||[]).some(y=>y.messenger)))){
+  await go('#sit/'+s.id);const b=q('.script.msg');
+  log(!!b&&/\d{2}:\d{2}/.test(b.querySelector('p').textContent)&&!/\{시각\}/.test(b.textContent)&&!b.querySelector('.ref')&&!!b.querySelector('.mnote'),`${s.id} 메신저로 알리기(시각 자동·근거 없음·※ 권고)`);
+ }
+ await go('#tpl/N4');log(!!q('#tpl-N4')&&!/\{시각\}/.test(q('#tpl-N4').textContent),'서식 메신저 긴급 문구(시각 자동)');
+
  // 저장소
  let ls=0;try{ls=F().localStorage.length+F().sessionStorage.length}catch(e){ls=0}
  log(ls===0&&D().cookie==='','브라우저 저장소·쿠키 사용 없음');
