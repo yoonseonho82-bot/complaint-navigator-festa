@@ -147,6 +147,29 @@ def main():
     sheet(wb, "10.목록에 없는 상황", ["순서", "내용", "근거"], [6, 80, 26],
           [("안내", u["intro"], "")] + [(i + 1, x["text"], x["ref"]) for i, x in enumerate(u["steps"])])
 
+    b = d.get("basics")
+    if b:
+        rows = [(sec["title"], i + 1, x["text"], x["ref"]) for sec in b["sections"] for i, x in enumerate(sec["items"])]
+        sheet(wb, "11.응대 기본", ["구분", "번호", "내용", "근거"], [24, 6, 80, 30], rows)
+        e = b["expressions"]
+        sheet(wb, "12.배려 표현", ["무심코 쓰는 표현", "민원인을 배려하는 표현", "근거"], [26, 70, 24],
+              [(x["before"], "\n또는 ".join(x["after"]), e["ref"]) for x in e["items"]])
+        ds = b["disability"]
+        rows = [("공통", "", "\n".join(ds["intro"]), ds["ref"])]
+        rows += [(t["name"], i + 1, x, ds["ref"]) for t in ds["types"] for i, x in enumerate(t["items"])]
+        sheet(wb, "13.장애인 응대", ["구분", "번호", "내용", "근거"], [16, 6, 80, 24], rows)
+    if d.get("faq"):
+        rows = [(f["id"], f["channel"], f["q"], "\n".join(f["a"]),
+                 "\n".join(f"[{x['label']}] {x['text']}" for x in f.get("scripts", [])),
+                 ", ".join(f"{s} {sit[s]['name']}" for s in f["situations"]), f["ref"]) for f in d["faq"]]
+        sheet(wb, "14.질의응답", ["ID", "구분", "질문", "답변", "멘트", "연결 상황", "근거"], [6, 8, 30, 60, 36, 30, 24], rows)
+    if d.get("types"):
+        tm = d["types_meta"]
+        rows = [("의미", "", tm["meaning"], "", tm["ref"])]
+        rows += [(t["group"], t["name"], "\n".join(f"{x['name']}: {x['desc']}" for x in t["items"]), " / ".join(t["response"]), t["ref"]) for t in d["types"]]
+        rows += [("상황 연결", "", "\n".join(f"{s['id']} {s['name']}: {', '.join(s.get('types', []))}" for s in d["situations"]), "", "")]
+        sheet(wb, "15.특이민원 유형", ["구분", "유형", "내용", "대응 방안", "근거"], [12, 14, 70, 30, 26], rows)
+
     wb.save(OUT)
     print(f"생성 완료: {OUT.name}")
 

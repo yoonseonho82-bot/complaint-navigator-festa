@@ -61,6 +61,28 @@ def check(d):
     for p in d.get("principles", []):
         if not p.get("ref"):
             errors.append(f"공통원칙 근거 없음: {p['text'][:20]}")
+    # 2.0: 응대 기본·질의응답·유형
+    type_ids = {t["id"] for t in d.get("types", [])}
+    for s in d["situations"]:
+        for t in s.get("types", []):
+            if t not in type_ids:
+                errors.append(f"{s['id']}: 없는 유형 {t}")
+        if not s.get("types"):
+            errors.append(f"{s['id']}: 유형 연결 없음")
+    for f in d.get("faq", []):
+        if not f.get("ref"):
+            errors.append(f"질의응답 {f['id']}: 근거 없음")
+        for sid in f.get("situations", []):
+            if sid not in sits:
+                errors.append(f"질의응답 {f['id']}: 없는 상황 {sid}")
+    b = d.get("basics", {})
+    for sec in b.get("sections", []):
+        for x in sec["items"]:
+            if not x.get("ref"):
+                errors.append(f"응대 기본 '{sec['title']}': 근거 없는 항목")
+    for key in ("expressions", "disability"):
+        if b and not b.get(key, {}).get("ref"):
+            errors.append(f"응대 기본 {key}: 근거 없음")
     if not m.get("contact", {}).get("phone"):
         errors.append("오류 신고·개선 의견 전화번호(meta.contact.phone) 비어 있음")
     for path, text in strings(d):
