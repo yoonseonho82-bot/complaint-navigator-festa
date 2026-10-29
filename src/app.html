@@ -182,6 +182,46 @@ ul.plain li{margin:3px 0}
 .tpl .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tpl pre{white-space:pre-wrap;font-family:inherit;background:var(--dim);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0 0}
 
+/* 2.0 추가: 검색 버튼·평소에 알아 두기·유형 배지·이럴 땐?·응대 기본·검색 */
+header.top .tools a.srch{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:6px;color:#fff;min-height:44px;padding:0 12px;font-size:.85rem;text-decoration:none}
+.sc.know{border-left:5px solid var(--ok)}
+.sc.know b{color:var(--ok)}
+a.typebadge{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;padding:1px 10px;border-radius:12px;background:var(--navy-bg);color:var(--navy2);border:1px solid #C9D7EC;margin-right:6px;text-decoration:none;min-height:28px}
+a.typebadge:hover{border-color:var(--navy2)}
+.faqbox{background:var(--note);border:1px solid var(--note-line);border-radius:10px;padding:10px 14px;margin-top:8px}
+.faqbox .cnt{font-weight:400;color:var(--sub);font-size:.85rem;margin-left:6px}
+.faqbox details,.faqlist details{background:#fff;border:1px solid var(--note-line);border-radius:8px;padding:0 12px;margin-top:8px}
+.faqlist details{border-color:var(--line)}
+.faqbox summary,.faqlist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faqbox details>div,.faqlist details>div{padding:0 0 10px}
+.faqbox p,.faqlist p{margin:6px 0}
+.faqlist details.hit{border:2px solid var(--navy2)}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rel a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+table.expr{width:100%;border-collapse:collapse;font-size:.95rem}
+table.expr th,table.expr td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.expr th{background:var(--dim)}
+table.expr .before{color:#8A2A1E}
+table.expr .alt{display:flex;gap:8px;align-items:flex-start}
+table.expr .alt+.alt{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+table.expr .alt span{flex:1}
+@media (max-width:599px){table.expr,table.expr tbody,table.expr tr,table.expr td{display:block;width:100%}table.expr tr:first-child{display:none}table.expr td{border-top:0}table.expr tr{border-top:1px solid var(--line);margin-bottom:8px}}
+.dis h3{margin:12px 0 4px}
+.typecard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.typecard.hit{border:2px solid var(--navy2);border-left-width:5px;box-shadow:0 0 0 3px var(--navy-bg)}
+.typecard.minor{border-left-color:var(--sub)}
+.typecard h3{display:inline;font-size:1.08rem}
+.typecard dl{margin:6px 0 0}
+.typecard dt{font-weight:700;margin-top:4px}
+.typecard dd{margin:0 0 2px;color:var(--ink)}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;min-height:48px;border:2px solid var(--navy2);border-radius:8px;padding:0 12px;font-size:1.05rem;background:#fff}
+.sres a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.sres a:hover{border-color:var(--navy2)}
+.sres .k{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:10px;background:#E9EDF2;color:var(--sub);margin-right:6px}
+.sres .t{font-weight:700}
+.sres .x{display:block;color:var(--sub);font-size:.88rem;margin-top:2px}
+mark{background:#FFE58A;color:inherit}
 footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
 footer .in{max-width:1000px;margin:0 auto;padding:14px 18px 22px;color:var(--sub);font-size:.82rem}
 footer p{margin:0 0 6px}
@@ -229,7 +269,7 @@ footer details summary{cursor:pointer;min-height:36px}
  .law{padding:4px 0}
  footer p{margin:0 0 2px}
  footer details{display:none}
- .noprint,.emer,header.top .tools,.roles,.copy,.links,.back,.skip,.toast,.btnrow,.yn,.trail{display:none!important}
+ .noprint,.emer,header.top .tools,.roles,.copy,.links,.back,.skip,.toast,.btnrow,.yn,.trail,.rel,.sbox,.faqbox{display:none!important}
  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
  header.top a.home{color:#000}
  .card,.item,.tpl,.flow .box,.law,.script{break-inside:avoid}
@@ -244,6 +284,7 @@ footer details summary{cursor:pointer;min-height:36px}
 <header class="top"><div class="in">
  <a class="home" href="#" id="homelink"><span class="t" id="ttl">특이민원 현장대응 내비게이터</span><span class="pub" id="pub"></span></a>
  <div class="tools" role="group" aria-label="화면 도구">
+  <a class="srch" href="#search" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>검색</span></a>
   <button type="button" data-font="-1" aria-label="글자 작게">가−</button>
   <button type="button" data-font="1" aria-label="글자 크게">가+</button>
   <button type="button" data-print>인쇄</button>
@@ -290,6 +331,10 @@ const LAW={};DATA.laws.forEach(l=>LAW[l.id]=l);
 const SIT={};DATA.situations.forEach(s=>SIT[s.id]=s);
 const TPL={};DATA.templates.forEach(t=>TPL[t.id]=t);
 const SHORT={};(M.shortcuts||[]).forEach(s=>SHORT[s.id]=s);
+const TYPE={};(DATA.types||[]).forEach(t=>TYPE[t.id]=t);
+const FAQ=DATA.faq||[];
+const KNOW={};((M.know||{}).items||[]).forEach(s=>KNOW[s.id]=s);
+const sitHref=s=>s.link==='repeat_check'?'#repeat':'#sit/'+encodeURIComponent(s.id);
 
 // ---------- 상태(저장하지 않음) ----------
 const st={role:'staff',font:1,route:null,prevRoute:null,rq:{i:0,ans:[],done:null},lastAns:0,copies:[],firstRender:true};
@@ -305,7 +350,7 @@ async function doCopy(i,btn){
   await Promise.race([navigator.clipboard.writeText(text),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),800))]);
   toast('복사했습니다');return}}catch(e){}
  try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok){toast('복사했습니다');return}}catch(e){}
- const box=btn.closest('.script,.tpl');const el=box&&box.querySelector('p,pre');
+ const box=btn.closest('.script,.tpl,.alt');const el=box&&box.querySelector('p,pre,span');
  if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
  toast('복사하지 못했습니다. 선택된 문구를 직접 복사(Ctrl+C)해 주십시오');
 }
@@ -338,6 +383,7 @@ function home(ch,notice){
   h+=`<div class="sitlist" id="sitlist"><div class="cap">${esc(ch)} — 어떤 상황인가요?</div>`+DATA.situations.filter(s=>s.channel===ch).map(sitLink).join('')+unlistedLink()+`</div>`;
  }
  h+=`<h2>바로가기</h2><div class="grid">`+(M.shortcuts||[]).map(s=>`<a class="sc" href="#${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></a>`).join('')+`</div>`;
+ if(M.know)h+=`<h2>${esc(M.know.title)}</h2><div class="grid">`+M.know.items.map(s=>`<a class="sc know" href="#${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></a>`).join('')+`</div>`;
  h+=`<details class="box" open><summary>특이민원 대응 공통 원칙 ${DATA.principles.length}가지</summary><div><ol class="pr">`+DATA.principles.map(p=>`<li>${esc(p.text)}${ref(p.ref)}</li>`).join('')+`</ol></div></details>`;
  return h;
 }
@@ -359,7 +405,8 @@ function situation(id,from){
  let h=`<div class="crumb noprint"><a href="#">처음</a> › <a href="#ch/${encodeURIComponent(s.channel)}">${esc(s.channel)}</a></div>`;
  if(from&&SIT[from])h+=`<div class="from noprint">‘${esc(SIT[from].name)}’(${esc(SIT[from].channel)})에서 이동했습니다 · <a href="#sit/${encodeURIComponent(from)}">돌아가기</a></div>`;
  h+=pageTitle(`${s.channel} · ${s.name}`);
- h+=`<div><span class="tag">지침 유형: ${esc(s.type)}</span>${s.urgent?'<span class="tag red">긴급</span>':''}</div>`;
+ const tb=(s.types||[]).filter(t=>TYPE[t]);
+ h+=`<div>`+(tb.length?tb.map(t=>`<a class="typebadge" href="#type/${encodeURIComponent(t)}" aria-label="지침 유형 ${esc(t)} 설명 보기">지침 유형: ${esc(t)} <span aria-hidden="true">ⓘ</span></a>`).join(''):`<span class="tag">지침 유형: ${esc(s.type)}</span>`)+`${s.urgent?'<span class="tag red">긴급</span>':''}</div>`;
  h+=`<p class="signs"><b>이런 경우</b> · ${esc(s.signs)}</p>`;
  if(s.urgent)h+=`<div class="warn" role="note">${esc(M.urgent_notice)}</div>`;
  if(s.note)h+=`<div class="note">${esc(s.note)}</div>`;
@@ -369,6 +416,8 @@ function situation(id,from){
  const groups=[];s.steps.forEach(x=>{const g=groups[groups.length-1];if(g&&g.stage===x.stage)g.items.push(x);else groups.push({stage:x.stage,items:[x]})});
  h+=groups.map(g=>`<div class="stage"><div class="num"><span aria-hidden="true">${g.stage}</span><span class="sr">${g.stage}단계</span></div><div class="cards${g.items.length>1?' multi':''}">${g.items.map(x=>stepCard(x,true)).join('')}</div></div>`).join('');
  if((s.next||[]).length)h+=`<h2 class="noprint">상황이 이렇게 바뀌면</h2><div class="next noprint">`+s.next.map(n=>`<a href="#sit/${encodeURIComponent(n.id)}/from/${encodeURIComponent(s.id)}"><span class="w">${esc(n.when)}</span><span aria-hidden="true">→</span><span class="n">${esc(SIT[n.id].name)}</span></a>`).join('')+`</div>`;
+ const fq=FAQ.filter(f=>(f.situations||[]).includes(s.id));
+ if(fq.length)h+=`<div class="faqbox"><h2 style="margin:4px 0 0">${esc(M.faq_title)}<span class="cnt">관련 질의응답 ${fq.length}개 · 질문을 누르면 답이 펼쳐집니다</span></h2>`+fq.map(f=>faqItem(f,false,false)).join('')+`</div>`;
  const af=s.after||{};const ak=M.roles.map(r=>r.id).filter(k=>(af[k]||[]).length);
  if(ak.length)h+=`<h2>상황이 끝난 뒤</h2><div class="after">`+ak.map(k=>stepCard({role:k,title:'사후 조치',actions:af[k]},false)).join('')+`</div>`;
  if((s.laws||[]).length)h+=`<details class="box law-d"><summary>관련 법조 ${s.laws.length}개</summary><div><p class="hint" style="margin:0 0 6px">${esc(M.law_notice)} · 법령 확인: ${esc(M.laws_verified)}</p>`+s.laws.map(k=>{const l=LAW[k];return `<div class="law"><b>${esc(l.name)}</b><dl><dt>행위</dt><dd>${esc(l.what)}</dd><dt>법정형</dt><dd>${esc(l.penalty)}</dd>${l.note?`<dt>유의</dt><dd>${esc(l.note)}</dd>`:''}</dl></div>`}).join('')+`</div></details>`;
@@ -431,9 +480,76 @@ function templates(hit){
   DATA.templates.map(t=>`<div class="tpl${hit===t.id?' hit':''}" id="tpl-${esc(t.id)}"><div class="hd"><h2 style="margin:0;font-size:1.05rem">${esc(t.name)}</h2>${copyBtn(t.text,t.name)}</div><pre>${esc(t.text)}</pre>${ref(t.ref)}</div>`).join('');
 }
 
+// ---------- 2.0: 질의응답·응대 기본·유형·검색 ----------
+function faqItem(f,open,withRel){
+ const rel=withRel&&(f.situations||[]).length?`<div class="rel"><span class="hint" style="align-self:center">관련 상황</span>`+f.situations.filter(id=>SIT[id]).map(id=>`<a href="${sitHref(SIT[id])}">${esc(SIT[id].channel)} · ${esc(SIT[id].name)}</a>`).join('')+`</div>`:'';
+ return `<details id="faq-${esc(f.id)}"${open?' open class="hit"':''}><summary>${esc(f.q)}</summary><div>`+f.a.map(p=>`<p>${esc(p)}</p>`).join('')+(f.scripts||[]).map(scriptBox).join('')+ref(f.ref)+rel+`</div></details>`;
+}
+function basics(){
+ const b=DATA.basics,e=b.expressions,ds=b.disability;
+ let h=backHome()+pageTitle(KNOW.basics?KNOW.basics.name:'응대 기본')+`<p class="lead-text">${esc(b.intro)}</p>`;
+ h+=b.sections.map((s,i)=>`<details class="box"${i===0?' open':''}><summary>${esc(s.title)} (${s.items.length})</summary><div><ol class="pr">`+s.items.map(x=>`<li>${esc(x.text)}${ref(x.ref)}</li>`).join('')+`</ol></div></details>`).join('');
+ h+=`<details class="box" open><summary>${esc(e.title)} (${e.items.length})</summary><div><table class="expr"><tr><th>${esc(e.columns[0])}</th><th>${esc(e.columns[1])}</th></tr>`+
+  e.items.map(x=>`<tr><td class="before">${esc(x.before)}</td><td>`+x.after.map(a=>`<div class="alt"><span>${esc(a)}</span>${copyBtn(a,e.title)}</div>`).join('')+`</td></tr>`).join('')+`</table>${ref(e.ref)}</div></details>`;
+ h+=`<details class="box"><summary>${esc(ds.title)} (${ds.types.length}종)</summary><div class="dis"><ul class="plain">`+ds.intro.map(x=>`<li>${esc(x)}</li>`).join('')+`</ul>`+
+  ds.types.map(t=>`<h3>${esc(t.name)}</h3><ul class="plain">`+t.items.map(x=>`<li>${esc(x)}</li>`).join('')+`</ul>`).join('')+ref(ds.ref)+`</div></details>`;
+ h+=`<div class="links noprint">`+['faq','types'].filter(k=>KNOW[k]).map(k=>`<a href="#${k}">${esc(KNOW[k].name)}</a>`).join('')+`</div>`;
+ return h;
+}
+function faqPage(hit){
+ const chs=[...new Set(FAQ.map(f=>f.channel))];
+ return backHome()+pageTitle(KNOW.faq?KNOW.faq.name:'자주 묻는 질문')+`<div class="faqlist">`+chs.map(c=>`<h2>${esc(c)} 응대</h2>`+FAQ.filter(f=>f.channel===c).map(f=>faqItem(f,hit===f.id,true)).join('')).join('')+`</div>`;
+}
+function typesPage(hit){
+ const tm=DATA.types_meta,gs=Object.keys(tm.groups);
+ let h=backHome()+pageTitle(KNOW.types?KNOW.types.name:'특이민원 유형')+`<div class="lawbox">${esc(tm.meaning)}${ref(tm.ref)}</div><p class="hint">${esc(tm.note)}</p>`;
+ h+=gs.map((g,gi)=>`<h2>${esc(g)} <span style="font-weight:400;font-size:.85rem;color:var(--sub)">${esc(tm.groups[g])}</span></h2>`+DATA.types.filter(t=>t.group===g).map(t=>
+  `<div class="typecard${gi?' minor':''}${hit===t.id?' hit':''}" id="type-${esc(t.id)}"><h3>${esc(t.name)}</h3><dl>`+t.items.map(i=>`<dt>${esc(i.name)}</dt><dd>${esc(i.desc)}</dd>`).join('')+`</dl>`+
+  `<p style="margin:8px 0 0"><b>대응 방안</b> · ${t.response.map(esc).join(' · ')}</p><div class="rel">`+DATA.situations.filter(s=>(s.types||[]).includes(t.id)).map(s=>`<a href="${sitHref(s)}">${esc(s.channel)} · ${esc(s.name)}</a>`).join('')+`</div>${ref(t.ref)}</div>`).join('')).join('');
+ return h;
+}
+// 검색: 저장·전송 없이 이 파일 안의 내용만 찾는다
+const ORDER=['상황','질의응답','서식·멘트','보호·지원','법적대응 준비','반복민원 종결 판단','관련 법조','응대 기본','배려 표현','특이민원 유형','장애인 응대','공통 원칙','목록에 없는 상황'];
+let IDX=null;
+function buildIdx(){
+ const L=[],add=(k,t,x,href)=>L.push({k,t,x:String(x).replace(/\s+/g,' ').trim(),href});
+ DATA.situations.forEach(s=>add('상황',s.channel+' · '+s.name,[s.signs,s.note||'',...s.steps.flatMap(x=>[x.title,...x.actions,...(x.scripts||[]).map(y=>y.label+' '+y.text)]),...Object.values(s.after||{}).flat()].join(' '),sitHref(s)));
+ FAQ.forEach(f=>add('질의응답',f.q,[...f.a,...(f.scripts||[]).map(y=>y.text)].join(' '),'#faq/'+encodeURIComponent(f.id)));
+ DATA.templates.forEach(t=>add('서식·멘트',t.name,t.text,'#tpl/'+encodeURIComponent(t.id)));
+ DATA.support.forEach(x=>add('보호·지원',x.item,x.content,'#support'));
+ const k=DATA.complaint_kit;k.procedure.forEach(p=>add('법적대응 준비',p.step,p.who+' '+p.what,'#kit'));add('법적대응 준비','증거 체크리스트',k.evidence.join(' '),'#kit');k.cautions.forEach(c=>add('법적대응 준비','유의사항',c,'#kit'));
+ const rc=DATA.repeat_check;add('반복민원 종결 판단','민원처리법 제23조',rc.law+' '+rc.questions.map(q=>q.text+' '+(q.help||'')).join(' '),'#repeat');rc.stages.forEach(s=>add('반복민원 종결 판단',s.stage+' '+s.name,s.who+' '+s.when+' '+s.steps.map(x=>x.text).join(' '),'#repeat'));
+ DATA.laws.forEach(l=>{const s=DATA.situations.find(x=>(x.laws||[]).includes(l.id));add('관련 법조',l.name,l.what+' '+l.penalty+' '+l.note,s?sitHref(s):'#')});
+ DATA.basics.sections.forEach(sec=>sec.items.forEach(x=>add('응대 기본',sec.title,x.text,'#basics')));
+ DATA.basics.expressions.items.forEach(x=>add('배려 표현',x.before,x.after.join(' '),'#basics'));
+ (DATA.types||[]).forEach(t=>add('특이민원 유형',t.name,t.items.map(i=>i.name+' '+i.desc).join(' ')+' '+t.response.join(' '),'#type/'+encodeURIComponent(t.id)));
+ DATA.basics.disability.types.forEach(d=>add('장애인 응대',d.name,d.items.join(' '),'#basics'));
+ DATA.principles.forEach(p=>add('공통 원칙','특이민원 대응 공통 원칙',p.text,'#'));
+ DATA.unlisted.steps.forEach(x=>add('목록에 없는 상황',DATA.unlisted.title,x.text,'#unlisted'));
+ return L;
+}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(text,alts){const ws=alts.flat().filter(Boolean).sort((a,b)=>b.length-a.length).map(reEsc);if(!ws.length)return esc(text);return String(text).split(new RegExp('('+ws.join('|')+')','g')).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join('')}
+function snip(x,alts){let pos=-1;for(const w of alts.flat()){pos=x.indexOf(w);if(pos>=0)break}if(pos<0)return x.slice(0,90)+(x.length>90?'…':'');const s=Math.max(0,pos-30);return (s?'…':'')+x.slice(s,pos+70)+(pos+70<x.length?'…':'')}
+function searchResults(q){
+ const S=M.search;q=String(q||'').trim();
+ if(!q)return `<p class="lead-text">${esc(S.empty)}</p>`;
+ IDX=IDX||buildIdx();
+ const syn=S.synonyms||{};
+ const alts=q.split(/\s+/).filter(Boolean).map(w=>{const k=Object.keys(syn).filter(s=>w===s||w.startsWith(s)).sort((a,b)=>b.length-a.length)[0];return k&&syn[k]!==w?[w,syn[k]]:[w]});
+ const has=(s,a)=>a.some(w=>s.includes(w));
+ const R=IDX.filter(r=>alts.every(a=>has(r.t+' '+r.x,a))).map(r=>({r,s:(alts.some(a=>has(r.t,a))?0:100)+ORDER.indexOf(r.k)})).sort((a,b)=>a.s-b.s).map(o=>o.r);
+ if(!R.length)return `<div class="notice" role="status">‘${esc(q)}’${esc(S.none)} <a href="#unlisted">${esc(DATA.unlisted.title)}</a></div>`;
+ const used=alts.filter(a=>a.length>1).map(a=>`‘${esc(a[0])}’ → ‘${esc(a[1])}’`).join(', ');
+ return `<p class="lead-text" role="status">${R.length}건${used?` · 비슷한 말도 함께 찾았습니다: ${used}`:''}</p>`+R.slice(0,50).map(r=>`<a href="${r.href}"><span class="k">${esc(r.k)}</span><span class="t">${hl(r.t,alts)}</span><span class="x">${hl(snip(r.x,alts),alts)}</span></a>`).join('');
+}
+function searchPage(q){
+ return backHome()+pageTitle('검색')+`<div class="sbox" role="search"><label class="sr" for="sq">검색어</label><input id="sq" type="search" value="${esc(q)}" placeholder="${esc(M.search.placeholder)}" autocomplete="off"></div><div id="sres" class="sres">${searchResults(q)}</div>`;
+}
+
 // ---------- 라우팅 ----------
 function parse(){
- const raw=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+ let raw;try{raw=decodeURIComponent(location.hash.replace(/^#\/?/,''))}catch(e){return{p:'home',bad:true}}
  if(!raw)return{p:'home'};
  const a=raw.split('/');
  if(a[0]==='ch'&&M.channels.some(c=>c.id===a[1]))return{p:'home',ch:a[1]};
@@ -443,6 +559,11 @@ function parse(){
  }
  if(a[0]==='tpl'&&(!a[1]||TPL[a[1]]))return{p:'tpl',id:a[1]||null};
  if(['repeat','support','kit','unlisted'].includes(a[0])&&!a[1])return{p:a[0]};
+ if(a[0]==='basics'&&!a[1]&&DATA.basics)return{p:'basics'};
+ if(a[0]==='faq'&&(!a[1]||FAQ.some(f=>f.id===a[1])))return{p:'faq',id:a[1]||null};
+ if(a[0]==='types'&&!a[1]&&DATA.types)return{p:'types',id:null};
+ if(a[0]==='type'&&TYPE[a[1]])return{p:'types',id:a[1]};
+ if(a[0]==='search')return{p:'search',q:a.slice(1).join('/')};
  return{p:'home',bad:true};
 }
 function render(keepFocus,focusSel){
@@ -456,6 +577,10 @@ function render(keepFocus,focusSel){
  else if(r.p==='kit')h=kit();
  else if(r.p==='tpl')h=templates(r.id);
  else if(r.p==='unlisted')h=unlisted();
+ else if(r.p==='basics')h=basics();
+ else if(r.p==='faq')h=faqPage(r.id);
+ else if(r.p==='types')h=typesPage(r.id);
+ else if(r.p==='search')h=searchPage(r.q);
  else h=home(r.ch,r.bad?'요청한 화면을 찾지 못해 처음 화면을 보여 드립니다.':'');
  const routeKey=location.hash;
  const changed=st.route!==routeKey;
@@ -464,9 +589,12 @@ function render(keepFocus,focusSel){
  document.title=(r.p==='home'?'':($('#pt')?$('#pt').textContent+' - ':''))+M.title;
  requestAnimationFrame(()=>{
   if(focusSel){const f=$(focusSel)||$('#pt');if(f){if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:false})}return}
-  if(st.firstRender){st.firstRender=false;if(r.p==='tpl'&&r.id){const t=document.getElementById('tpl-'+r.id);if(t)t.scrollIntoView()}return}
+  const hitEl=r.id?document.getElementById(({tpl:'tpl-',faq:'faq-',types:'type-'}[r.p]||'#')+r.id):null;
+  if(st.firstRender){st.firstRender=false;if(hitEl)hitEl.scrollIntoView();else if(r.p==='search'){const i=$('#sq');if(i)i.focus()}return}
   if(keepFocus)return;
   if(!changed)return;
+  if(r.p==='search'){window.scrollTo(0,0);const i=$('#sq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}return}
+  if(hitEl&&r.p!=='tpl'){hitEl.scrollIntoView();const pt=$('#pt');if(pt)pt.focus({preventScroll:true});return}
   if(r.p==='home'&&r.ch){const b=document.querySelector(`.ch[data-ch="${CSS.escape(r.ch)}"]`);const l=$('#sitlist');if(l)l.scrollIntoView({block:'nearest'});if(b)b.focus({preventScroll:true});return}
   if(r.p==='home'&&!r.ch&&st.lastCh){const b=document.querySelector(`.ch[data-ch="${CSS.escape(st.lastCh)}"]`);st.lastCh=null;if(b){b.focus();return}}
   if(r.p==='tpl'&&r.id){const t=document.getElementById('tpl-'+r.id);if(t){t.scrollIntoView();const pt=$('#pt');if(pt)pt.focus({preventScroll:true});return}}
@@ -509,6 +637,12 @@ let openedForPrint=[];
 addEventListener('beforeprint',()=>{openedForPrint=[...document.querySelectorAll('details:not([open])')];openedForPrint.forEach(d=>d.open=true)});
 addEventListener('afterprint',()=>{openedForPrint.forEach(d=>d.open=false);openedForPrint=[]});
 addEventListener('hashchange',()=>render(false));
+// 검색어를 칠 때마다 결과만 바꾸고, 주소는 기록을 늘리지 않고 갱신(뒤로 가기 한 번에 이전 화면으로)
+document.addEventListener('input',e=>{
+ if(e.target.id!=='sq')return;
+ st.copies=[];$('#sres').innerHTML=searchResults(e.target.value);
+ history.replaceState(null,'','#search/'+encodeURIComponent(e.target.value));st.route=location.hash;
+});
 
 chrome();
 render(false);

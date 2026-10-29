@@ -100,6 +100,46 @@ async function run(){
  // 복사(성공 또는 실패 안내 둘 중 하나)
  await go('#sit/T1');await click(q('.copy'));await wait(1200);
  log(/복사/.test(q('#toast').textContent),'복사 버튼 안내 표시: '+q('#toast').textContent);
+ // ===== 2.0 추가분 =====
+ await go('');
+ const know=(DATA.meta.know||{}).items||[];
+ log(qa('a.sc.know').length===know.length&&know.every(k=>q(`a.sc.know[href="#${k.id}"]`)),`첫 화면 '평소에 알아 두기' ${know.length}개`);
+ log(!!q('header a.srch[href="#search"]'),'제목 줄 검색 버튼');
+ for(const s of DATA.situations){
+  if(s.link)continue;
+  await go('#sit/'+s.id);
+  const tb=qa('a.typebadge');
+  log(tb.length===(s.types||[]).length,`${s.id} 유형 배지 ${tb.length}/${(s.types||[]).length}`);
+  const fq=DATA.faq.filter(f=>f.situations.includes(s.id)).length;
+  log(qa('.faqbox details').length===fq,`${s.id} '이럴 땐?' ${fq}개`);
+ }
+ await go('#sit/T1');await click(q('a.typebadge'));
+ log(!!q('.typecard.hit#type-폭언형'),'유형 배지 → 유형 화면(해당 유형 강조)');
+ await go('#basics');
+ const B=DATA.basics;
+ log(qa('details.box').length===B.sections.length+2,'응대 기본 묶음 수');
+ log(qa('table.expr tr').length===B.expressions.items.length+1,'배려 표현 7쌍 표');
+ log(qa('table.expr .copy').length===B.expressions.items.reduce((a,x)=>a+x.after.length,0),'배려 표현 복사 버튼');
+ log(qa('.dis h3').length===B.disability.types.length,'장애인 응대 5종');
+ await go('#faq');log(qa('.faqlist details').length===DATA.faq.length,`자주 묻는 질문 ${DATA.faq.length}개`);
+ await go('#faq/P2');log(!!q('#faq-P2.hit[open]'),'질의응답 바로가기(#faq/P2) 펼침·강조');
+ await go('#types');log(qa('.typecard').length===DATA.types.length,'특이민원 유형 7개');
+ await go('#type/반복형');log(!!q('.typecard.hit#type-반복형')&&qa('.typecard.hit .rel a').length===DATA.situations.filter(s=>s.types.includes('반복형')).length,'유형별 해당 상황 링크');
+ // 검색: 현장 검색어 45개
+ const Qs='녹음 녹취 녹화 휴게 휴식 병가 출입제한 퇴거 고소 고발 모욕 성희롱 경고문 스토킹 권장시간 20분 웨어러블 스마트폰 비상벨 소송 변호사 책임보험 심리상담 민원조정위원회 권익위 다수인 장애인 수어 휠체어 흉기 방화 소화기 주취 술 반말 고성 욕 개인정보 캡처 매크로 일괄종결 통지문 성명 이름 경찰'.split(' ');
+ const miss=[];
+ for(const w of Qs){await go('#search/'+encodeURIComponent(w));if(!qa('#sres a').length)miss.push(w)}
+ log(miss.length===0,`검색어 ${Qs.length}개 모두 결과 있음${miss.length?' — 없음: '+miss.join(','):''}`);
+ await go('#search/'+encodeURIComponent('녹취'));log(/비슷한 말/.test(q('#sres').textContent)&&!!q('#sres mark'),'비슷한 말 안내·강조 표시(녹취→녹음)');
+ await go('#search/'+encodeURIComponent('전화'));log(q('#sres a .k').textContent==='상황','넓은 검색어는 상황 화면 먼저');
+ await go('#search/'+encodeURIComponent('가나다없는말'));log(!!q('#sres .notice a[href="#unlisted"]'),'결과 없음 → 목록에 없는 상황 안내');
+ await go('#search');log(!q('#sres a')&&!!q('#sres .lead-text'),'빈 검색어 안내');
+ const inp=q('#sq');inp.value='통지문';inp.dispatchEvent(new Event('input',{bubbles:true}));await wait(100);
+ log(qa('#sres a').length>0&&F().location.hash.includes(encodeURIComponent('통지문')),'검색어 입력 즉시 결과·주소 갱신');
+ const first=q('#sres a');const href=first.getAttribute('href');await go(href);log(!q('.notice'),'검색 결과 누르면 해당 화면 열림');
+ let bad2=[];for(const w of ['녹음','고소','휴게','장애인']){await go('#search/'+encodeURIComponent(w));for(const a of qa('#sres a').slice(0,8)){const h=a.getAttribute('href');await go(h);if(q('.notice'))bad2.push(w+'→'+h);await go('#search/'+encodeURIComponent(w))}}
+ log(bad2.length===0,'검색 결과 링크 끊김 없음 '+bad2.join(' '));
+
  // 저장소
  let ls=0;try{ls=F().localStorage.length+F().sessionStorage.length}catch(e){ls=0}
  log(ls===0&&D().cookie==='','브라우저 저장소·쿠키 사용 없음');
