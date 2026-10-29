@@ -84,6 +84,26 @@ def check(d):
     for key in ("expressions", "disability"):
         if b and not b.get(key, {}).get("ref"):
             errors.append(f"응대 기본 {key}: 근거 없음")
+    # 2.0: 마음 돌봄 — 자가진단 점수 구간이 0점부터 만점까지 빈틈없이 이어지는지
+    c = d.get("care")
+    if c:
+        for k in c["checks"]:
+            top = (len(k["options"]) - 1) * len(k["items"])
+            if k.get("max") != top:
+                errors.append(f"마음 돌봄 {k['id']}: 만점 {k.get('max')} ≠ 계산값 {top}")
+            nxt = 0
+            for b in k["bands"]:
+                if b["min"] != nxt:
+                    errors.append(f"마음 돌봄 {k['id']}: 점수 구간 끊김({nxt}점)")
+                nxt = b["max"] + 1
+            if nxt - 1 != top:
+                errors.append(f"마음 돌봄 {k['id']}: 마지막 구간이 만점({top})과 다름")
+            if not k.get("ref"):
+                errors.append(f"마음 돌봄 {k['id']}: 근거 없음")
+        for g in (c["requests"], c["managers"]):
+            for x in g["items"]:
+                if not x.get("ref"):
+                    errors.append(f"마음 돌봄 '{g['title']}': 근거 없는 항목")
     if not m.get("contact", {}).get("phone"):
         errors.append("오류 신고·개선 의견 전화번호(meta.contact.phone) 비어 있음")
     for path, text in strings(d):

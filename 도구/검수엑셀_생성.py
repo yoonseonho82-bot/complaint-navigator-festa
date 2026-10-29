@@ -170,6 +170,24 @@ def main():
         rows += [("상황 연결", "", "\n".join(f"{s['id']} {s['name']}: {', '.join(s.get('types', []))}" for s in d["situations"]), "", "")]
         sheet(wb, "15.특이민원 유형", ["구분", "유형", "내용", "대응 방안", "근거"], [12, 14, 70, 30, 26], rows)
 
+    c = d.get("care")
+    if c:
+        rows = [("소개", "", c["intro"], "")]
+        rows += [(c["urgent"]["title"], i + 1, x["text"], x["ref"]) for i, x in enumerate(c["urgent"]["items"])]
+        for k in c["checks"]:
+            rows.append((k["title"], "척도", f"{k['scale']} · {k['period']} · 선택지: {' / '.join(k['options'])} (0~{len(k['options']) - 1}점)", k["ref"]))
+            rows += [(k["title"], i + 1, q["text"] + (" [역채점]" if q.get("reverse") else "") + (" [응답 시 별도 안내]" if q.get("critical") else ""), "") for i, q in enumerate(k["items"])]
+            rows += [(k["title"], "구간", f"{b['min']}~{b['max']}점 {b['label']}: {b['msg']}", "") for b in k["bands"]]
+            if k.get("table_note"):
+                rows.append((k["title"], "주석", k["table_note"], ""))
+            if k.get("critical_msg"):
+                rows.append((k["title"], "9번 응답 시", k["critical_msg"], ""))
+        rows.append(("점검 안내", "", c["check_note"], ""))
+        for g in (c["requests"], c["managers"]):
+            rows += [(g["title"], i + 1, x["text"], x["ref"]) for i, x in enumerate(g["items"])]
+        rows.append(("상황 화면 버튼 설명", "", c["link_desc"], ""))
+        sheet(wb, "16.마음 돌봄", ["구분", "번호", "내용", "근거"], [22, 8, 80, 30], rows)
+
     wb.save(OUT)
     print(f"생성 완료: {OUT.name}")
 

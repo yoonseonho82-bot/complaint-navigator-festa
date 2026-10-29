@@ -228,6 +228,71 @@ mark{background:#FFE58A;color:inherit}
 .script.msg .lb{white-space:nowrap;padding-top:2px}
 .script .mnote{flex:1 1 0;min-width:0;font-size:.84rem;color:var(--sub);padding-top:3px}
 .script.msg .copy{flex:none}
+
+/* 2.0 추가: 마음 돌봄 */
+.calm{background:#EEF5F9;border:1px solid #BCD6E6;border-left:5px solid #2E6F95;border-radius:10px;padding:12px 16px;margin:8px 0 6px}
+.calm h2{color:#1F5A7D;font-size:1.08rem}
+.chkcards{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:599px){.chkcards{grid-template-columns:1fr}}
+.chkcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:190px;padding:18px 20px;border-radius:16px;border:2px solid;cursor:pointer;position:relative}
+.chkcard .ci{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;color:#fff;margin-bottom:6px}
+.chkcard .ct{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.chkcard .cs{font-size:.9rem;font-weight:700}
+.chkcard .cm{font-size:.88rem;color:var(--sub)}
+.chkcard .cgo{margin-top:auto;padding-top:10px;font-weight:700}
+.chkcard:hover,.chkcard.open{box-shadow:0 4px 14px rgba(20,30,50,.12)}
+.c-pss.chkcard{background:#FFF6E8;border-color:#E9B566}.c-pss .ci{background:#B26A00}.c-pss .ct,.c-pss .cgo,.c-pss .cs{color:#8A5300}
+.c-phq.chkcard{background:#F1F1FC;border-color:#AEB0E6}.c-phq .ci{background:#4B4FA8}.c-phq .ct,.c-phq .cgo,.c-phq .cs{color:#3B3F8F}
+.chkcard.open::after{content:'';position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:10px solid transparent;border-top-color:currentColor;border-bottom:0;color:inherit}
+.c-pss.chkcard.open::after{color:#E9B566}.c-phq.chkcard.open::after{color:#AEB0E6}
+.chkpanel{margin-top:16px;border-radius:14px;padding:14px 18px;border:2px solid}
+.chkpanel.c-pss{border-color:#E9B566;background:#FFFCF6}.chkpanel.c-phq{border-color:#AEB0E6;background:#FAFAFF}
+.chkpanel .ph{display:flex;align-items:center;gap:10px}
+.chkpanel .ph h3{margin:0;font-size:1.12rem;flex:1}
+.ci.sm{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;color:#fff}
+.ci.sm svg{width:22px;height:22px}
+.c-pss .ci.sm{background:#B26A00}.c-phq .ci.sm{background:#4B4FA8}
+.btn.sm{min-height:38px;padding:0 12px;font-size:.88rem}
+.scl{font-weight:400;font-size:.85rem;color:var(--sub);margin-left:6px}
+.myscore{font-size:1.05rem;margin:4px 0 8px}
+.myscore b{font-size:1.6rem;margin:0 2px}
+.myscore span{color:var(--sub);font-size:.9rem}
+.myscore.pending{font-size:.95rem;color:var(--sub)}
+table.bandtbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.92rem}
+table.bandtbl th{text-align:left;font-size:.82rem;color:var(--sub);padding:0 10px}
+table.bandtbl td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.bandtbl td:first-child{border-left:1px solid var(--line);border-radius:8px 0 0 8px;white-space:nowrap;font-weight:700}
+table.bandtbl td:last-child{border-right:1px solid var(--line);border-radius:0 8px 8px 0}
+table.bandtbl td.lb{font-weight:700;white-space:nowrap}
+table.bandtbl tr.lv0 td:first-child{box-shadow:inset 5px 0 0 #9CCBAE}
+table.bandtbl tr.lv1 td:first-child{box-shadow:inset 5px 0 0 #E6CB6A}
+table.bandtbl tr.lv2 td:first-child{box-shadow:inset 5px 0 0 #D9A35B}
+table.bandtbl tr.lv3 td:first-child{box-shadow:inset 5px 0 0 #B8754A}
+table.bandtbl tr.me td{background:var(--navy-bg);border-color:var(--navy2);border-width:2px 0}
+table.bandtbl tr.me td:first-child{border-left-width:2px}
+table.bandtbl tr.me td:last-child{border-right-width:2px}
+.metag{display:block;width:max-content;margin-top:4px;background:var(--navy2);color:#fff;font-size:.76rem;border-radius:10px;padding:1px 8px}
+@media(max-width:599px){table.bandtbl,table.bandtbl tbody,table.bandtbl tr,table.bandtbl td{display:block}table.bandtbl thead{display:none}table.bandtbl tr{margin-bottom:6px}table.bandtbl td{border:0!important;border-radius:0!important;padding:4px 10px}table.bandtbl tr{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}table.bandtbl tr.me{border:2px solid var(--navy2)}}
+ol.qs{padding-left:22px;margin:6px 0}
+ol.qs>li{margin:0 0 12px}
+ol.qs .qt{font-weight:700;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;font-size:.92rem}
+.opts input{width:18px;height:18px;margin:0;accent-color:var(--navy2)}
+.opts label:has(input:checked){border-color:var(--navy2);background:var(--navy-bg);font-weight:700}
+.chkres{margin-top:8px}
+.band{border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:#fff}
+.band.lv0{border-color:#9CCBAE;background:var(--ok-bg)}
+.band.lv1{border-color:var(--note-line);background:var(--note)}
+.band.lv2,.band.lv3{border-color:#C9A27A;background:#FBF0DC}
+a.carelink{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;min-height:60px;border:2px solid #2E6F95;border-radius:10px;background:#EEF5F9;text-decoration:none;color:#1F5A7D}
+a.carelink:hover{background:#E1EEF6}
+a.carelink .cl-ic{flex:none;display:inline-flex;width:38px;height:38px;border-radius:50%;background:#2E6F95;color:#fff;align-items:center;justify-content:center}
+a.carelink .cl-tx{flex:1;display:flex;flex-direction:column;line-height:1.35}
+a.carelink .cl-tx b{font-size:1.02rem}
+a.carelink .cl-tx small{font-size:.8rem;color:#3D6B86}
+a.carelink .cl-go{font-size:1.5rem;font-weight:700}
+@media print{.chkcards,.chkpanel,.carelink{display:none!important}}
 footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
 footer .in{max-width:1000px;margin:0 auto;padding:14px 18px 22px;color:var(--sub);font-size:.82rem}
 footer p{margin:0 0 6px}
@@ -433,7 +498,7 @@ function situation(id,from){
  const fq=FAQ.filter(f=>(f.situations||[]).includes(s.id));
  if(fq.length)h+=`<div class="faqbox"><h2 style="margin:4px 0 0">${esc(M.faq_title)}<span class="cnt">관련 질의응답 ${fq.length}개 · 질문을 누르면 답이 펼쳐집니다</span></h2>`+fq.map(f=>faqItem(f,false,false)).join('')+`</div>`;
  const af=s.after||{};const ak=M.roles.map(r=>r.id).filter(k=>(af[k]||[]).length);
- if(ak.length)h+=`<h2>상황이 끝난 뒤</h2><div class="after">`+ak.map(k=>stepCard({role:k,title:'사후 조치',actions:af[k]},false)).join('')+`</div>`;
+ if(ak.length)h+=`<h2>상황이 끝난 뒤</h2><div class="after">`+ak.map(k=>{const c=stepCard({role:k,title:'사후 조치',actions:af[k]},false);return k==='staff'&&DATA.care?c.replace(/<\/div>$/,`<a class="carelink" href="#care"><span class="cl-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="cl-tx"><b>${esc(DATA.care.title)}</b><small>${esc(DATA.care.link_desc)}</small></span><span class="cl-go" aria-hidden="true">›</span></a></div>`):c}).join('')+`</div>`;
  if((s.laws||[]).length)h+=`<details class="box law-d"><summary>관련 법조 ${s.laws.length}개</summary><div><p class="hint" style="margin:0 0 6px">${esc(M.law_notice)} · 법령 확인: ${esc(M.laws_verified)}</p>`+s.laws.map(k=>{const l=LAW[k];return `<div class="law"><b>${esc(l.name)}</b><dl><dt>행위</dt><dd>${esc(l.what)}</dd><dt>법정형</dt><dd>${esc(l.penalty)}</dd>${l.note?`<dt>유의</dt><dd>${esc(l.note)}</dd>`:''}</dl></div>`}).join('')+`</div></details>`;
  h+=`<p>${ref(s.ref)}</p>`;
  h+=`<div class="links noprint"><a href="#support">보호·지원</a><a href="#kit">법적대응 준비</a><a href="#tpl">서식·멘트</a><a href="#unlisted">목록에 없는 상황</a></div>`;
@@ -523,7 +588,7 @@ function typesPage(hit){
  return h;
 }
 // 검색: 저장·전송 없이 이 파일 안의 내용만 찾는다
-const ORDER=['상황','질의응답','서식·멘트','보호·지원','법적대응 준비','반복민원 종결 판단','관련 법조','응대 기본','배려 표현','특이민원 유형','장애인 응대','공통 원칙','목록에 없는 상황'];
+const ORDER=['상황','질의응답','서식·멘트','보호·지원','마음 돌봄','법적대응 준비','반복민원 종결 판단','관련 법조','응대 기본','배려 표현','특이민원 유형','장애인 응대','공통 원칙','목록에 없는 상황'];
 let IDX=null;
 function buildIdx(){
  const L=[],add=(k,t,x,href)=>L.push({k,t,x:String(x).replace(/\s+/g,' ').trim(),href});
@@ -540,6 +605,7 @@ function buildIdx(){
  DATA.basics.disability.types.forEach(d=>add('장애인 응대',d.name,d.items.join(' '),'#basics'));
  DATA.principles.forEach(p=>add('공통 원칙','특이민원 대응 공통 원칙',p.text,'#'));
  DATA.unlisted.steps.forEach(x=>add('목록에 없는 상황',DATA.unlisted.title,x.text,'#unlisted'));
+ if(DATA.care){const c=DATA.care;[c.urgent,c.requests,c.managers].forEach(g=>g.items.forEach(x=>add('마음 돌봄',g.title,x.text,'#care')));c.checks.forEach(k=>add('마음 돌봄',k.title,k.scale+' '+k.items.map(q=>q.text).join(' '),'#care'))}
  return L;
 }
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -561,6 +627,53 @@ function searchPage(q){
  return backHome()+pageTitle('검색')+`<div class="sbox" role="search"><label class="sr" for="sq">검색어</label><input id="sq" type="search" value="${esc(q)}" placeholder="${esc(M.search.placeholder)}" autocomplete="off"></div><div id="sres" class="sres">${searchResults(q)}</div>`;
 }
 
+
+// ---------- 마음 돌봄 ----------
+function carePage(){
+ const c=DATA.care;
+ let h=backHome()+`<div>`+pageTitle(c.title)+`<p class="lead-text">${esc(c.intro)}</p>`;
+ h+=`<section class="calm"><h2 style="margin:0 0 6px">${esc(c.urgent.title)}</h2><ul class="plain">`+c.urgent.items.map(x=>`<li>${esc(x.text)}${ref(x.ref)}</li>`).join('')+`</ul></section>`;
+ h+=`<h2 style="margin-top:22px">스스로 점검해 보기</h2>`;
+ h+=`<div class="chkcards">`+c.checks.map(k=>`<button type="button" class="chkcard c-${k.id}" data-chkopen="${k.id}" aria-expanded="false" aria-controls="panel-${k.id}"><span class="ci">${ICON_CARE[k.id]}</span><span class="ct">${esc(k.title)}</span><span class="cs">${esc(k.scale)}</span><span class="cm">${esc(k.period.replace(' 동안',''))} · ${k.items.length}문항 · 약 ${k.minutes}분</span><span class="cgo">점검 시작 ›</span></button>`).join('')+`</div>`;
+ h+=`<p class="hint" style="margin:8px 0 0">${esc(c.check_note)}</p>`;
+ h+=c.checks.map(k=>`<section class="chkpanel c-${k.id}" id="panel-${k.id}" hidden><div class="ph"><span class="ci sm">${ICON_CARE[k.id]}</span><h3>${esc(k.title)} <span class="scl">${esc(k.scale)}</span></h3><button type="button" class="btn sm" data-chkclose="${k.id}">접기</button></div>`+
+  `<p class="hint" style="margin:6px 0 10px">${esc(k.period)} 해당하는 정도를 골라 주십시오.</p><ol class="qs">`+
+  k.items.map((q,i)=>`<li><div class="qt">${esc(q.text)}</div><div class="opts" role="radiogroup" aria-label="${i+1}번">`+k.options.map((o,j)=>`<label><input type="radio" name="${k.id}-${i}" value="${j}" data-chk="${k.id}">${esc(o)}</label>`).join('')+`</div></li>`).join('')+
+  `</ol><div class="chkres" id="res-${k.id}" aria-live="polite">${resultHtml(k,null,false,0)}</div><div class="btnrow"><button type="button" class="btn" data-chkreset="${k.id}">다시 하기</button></div>${ref(k.ref)}</section>`).join('');
+ h+=`<details class="box" open><summary>${esc(c.requests.title)} (${c.requests.items.length})</summary><div><ul class="plain">`+c.requests.items.map(x=>`<li>${esc(x.text)}${ref(x.ref)}</li>`).join('')+`</ul></div></details>`;
+ h+=`<details class="box"><summary>${esc(c.managers.title)} (${c.managers.items.length})</summary><div><ul class="plain">`+c.managers.items.map(x=>`<li>${esc(x.text)}${ref(x.ref)}</li>`).join('')+`</ul></div></details>`;
+ return h+`<p>${ref(c.ref)}</p></div>`;
+}
+const ICON_CARE={
+ pss:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/><path d="M5 19h14"/></svg>',
+ phq:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6 1.4A3.5 3.5 0 0 1 17 15z"/><path d="M8 18v2M12 18v3M16 18v2"/></svg>'};
+// 결과: 매뉴얼의 점수표 전체를 보여 주고 내 점수가 해당하는 줄을 표시한다
+function resultHtml(k,score,crit,answered){
+ const done=score!==null;const hit=done?k.bands.find(x=>score>=x.min&&score<=x.max):null;
+ let h=crit?`<div class="warn" role="alert">${esc(k.critical_msg)}</div>`:'';
+ h+=done?`<div class="myscore">내 점수 <b>${score}점</b> <span>/ ${k.max}점 만점</span></div>`:`<div class="myscore pending">${answered} / ${k.items.length} 문항 답함 <span>· 모든 문항에 답하면 아래 표에 내 결과가 표시됩니다</span></div>`;
+ h+=`<table class="bandtbl"><caption class="sr">${esc(k.title)} 진단결과 기준표</caption><thead><tr><th scope="col">점수</th><th scope="col">분류</th><th scope="col">안내사항</th></tr></thead><tbody>`+
+  k.bands.map(b=>{const me=hit===b;return `<tr class="lv${b.level}${me?' me':''}"${me?' aria-current="true"':''}><td class="sc">${b.min===b.max?b.min:b.min+'~'+b.max}점${me?'<span class="metag">내 결과</span>':''}</td><td class="lb">${esc(b.label)}</td><td>${esc(b.msg)}</td></tr>`}).join('')+`</tbody></table>`;
+ if(k.table_note)h+=`<p class="hint" style="margin:6px 0 0">${esc(k.table_note)}</p>`;
+ if(hit&&hit.level>=2&&!crit)h+=`<p class="hint">상담이 필요하면 위 '${esc(DATA.care.urgent.title)}'의 연락처를 이용하십시오.</p>`;
+ return h;
+}
+function scoreCheck(id){
+ const k=DATA.care.checks.find(x=>x.id===id);const box=document.getElementById('res-'+id);
+ const v=k.items.map((q,i)=>{const r=document.querySelector(`input[name="${id}-${i}"]:checked`);if(!r)return null;const n=+r.value;return q.reverse?(k.options.length-1-n):n});
+ const crit=k.items.some((q,i)=>q.critical&&v[i]>0);
+ const answered=v.filter(x=>x!==null).length;
+ box.innerHTML=resultHtml(k,answered===k.items.length?v.reduce((a,b)=>a+b,0):null,crit,answered);
+}
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.chk;if(id)scoreCheck(id)});
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-chkopen]');
+ if(o){const id=o.dataset.chkopen;DATA.care.checks.forEach(k=>{const p=document.getElementById('panel-'+k.id),c=document.querySelector(`[data-chkopen="${k.id}"]`);const on=k.id===id&&p.hidden;p.hidden=!on;c.setAttribute('aria-expanded',on);c.classList.toggle('open',on)});const p=document.getElementById('panel-'+id);if(!p.hidden)p.scrollIntoView({block:'start'});return}
+ const cl=e.target.closest('[data-chkclose]');
+ if(cl){const id=cl.dataset.chkclose;document.getElementById('panel-'+id).hidden=true;const c=document.querySelector(`[data-chkopen="${id}"]`);c.setAttribute('aria-expanded','false');c.classList.remove('open');c.focus();return}
+ const b=e.target.closest('[data-chkreset]');if(!b)return;const id=b.dataset.chkreset;document.querySelectorAll(`input[data-chk="${id}"]`).forEach(i=>i.checked=false);scoreCheck(id);
+});
+
 // ---------- 라우팅 ----------
 function parse(){
  let raw;try{raw=decodeURIComponent(location.hash.replace(/^#\/?/,''))}catch(e){return{p:'home',bad:true}}
@@ -578,6 +691,7 @@ function parse(){
  if(a[0]==='types'&&!a[1]&&DATA.types)return{p:'types',id:null};
  if(a[0]==='type'&&TYPE[a[1]])return{p:'types',id:a[1]};
  if(a[0]==='search')return{p:'search',q:a.slice(1).join('/')};
+ if(a[0]==='care'&&!a[1]&&DATA.care)return{p:'care'};
  return{p:'home',bad:true};
 }
 function render(keepFocus,focusSel){
@@ -595,6 +709,7 @@ function render(keepFocus,focusSel){
  else if(r.p==='faq')h=faqPage(r.id);
  else if(r.p==='types')h=typesPage(r.id);
  else if(r.p==='search')h=searchPage(r.q);
+ else if(r.p==='care')h=carePage();
  else h=home(r.ch,r.bad?'요청한 화면을 찾지 못해 처음 화면을 보여 드립니다.':'');
  const routeKey=location.hash;
  const changed=st.route!==routeKey;

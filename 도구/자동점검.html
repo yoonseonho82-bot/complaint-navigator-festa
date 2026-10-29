@@ -147,6 +147,26 @@ async function run(){
  }
  await go('#tpl/N4');log(!!q('#tpl-N4')&&!/\{시각\}/.test(q('#tpl-N4').textContent),'서식 메신저 긴급 문구(시각 자동)');
 
+ // 마음 돌봄
+ if(DATA.care){
+  await go('');log(qa('a.sc.know')[1]&&qa('a.sc.know')[1].getAttribute('href')==='#care','마음 돌봄 카드 2번째');
+  await go('#sit/F1');log(!!q('a.carelink[href="#care"] .cl-ic'),'상황이 끝난 뒤 담당자 카드에 마음 돌봄 버튼');
+  await go('#repeat');log(!/한 담당자가 같은 민원인/.test(D().body.textContent),'반복민원 2단계에 추가 문장 없음');
+  await go('#care');log(qa('.chkcard').length===2&&qa('.chkpanel[hidden]').length===2,'점검 카드 2개, 문항은 접힌 상태');
+  const fillc=async(id,vals)=>{vals.forEach((v,i)=>{const r=q(`input[name="${id}-${i}"][value="${v}"]`);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))});await wait(50)};
+  const me=id=>{const t=q(`#res-${id} tr.me .lb`);return t?t.textContent:''};
+  await click(q('[data-chkopen="pss"]'));log(!q('#panel-pss').hidden,'스트레스 점검 열림');
+  log(qa('#res-pss tbody tr').length===4&&!q('#res-pss tr.me'),'답하기 전: 점수표 4줄, 강조 없음');
+  await fillc('pss',Array(10).fill(0));log(me('pss')==='경도 스트레스'&&/16/.test(q('#res-pss .myscore b').textContent),'PSS 모두 전혀 없음 → 16점(역채점) 경도');
+  await fillc('pss',Array(10).fill(4));log(me('pss')==='극심한 스트레스'&&/24/.test(q('#res-pss .myscore b').textContent),'PSS 모두 매우 자주 → 24점 극심');
+  await click(q('[data-chkreset="pss"]'));log(!q('#res-pss tr.me')&&!q('input[data-chk="pss"]:checked'),'다시 하기 → 초기화');
+  await click(q('[data-chkopen="phq"]'));log(q('#panel-pss').hidden&&!q('#panel-phq').hidden,'한 번에 한 점검만 열림');
+  await fillc('phq',Array(9).fill(0));log(me('phq')==='우울증상 없음'&&!q('#res-phq .warn'),'PHQ-9 모두 없음 → 0점');
+  await fillc('phq',[1,1,1,1,1,1,1,1,1]);log(me('phq')==='가벼운 우울증상'&&!!q('#res-phq .warn'),'PHQ-9 9번 응답 → 점수와 별도 안내');
+  await go('#');await go('#care');log(!q('input[data-chk]:checked'),'다른 화면 다녀오면 답 초기화');
+  await go('#search/'+encodeURIComponent('1577-0199'));log(qa('#sres a').some(a=>a.getAttribute('href')==='#care'),'검색으로 마음 돌봄 찾기');
+ }
+
  // 저장소
  let ls=0;try{ls=F().localStorage.length+F().sessionStorage.length}catch(e){ls=0}
  log(ls===0&&D().cookie==='','브라우저 저장소·쿠키 사용 없음');
