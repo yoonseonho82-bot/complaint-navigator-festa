@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>자동점검 실행 중</title>
+<style>
+body{font-family:"Malgun Gothic",sans-serif;margin:16px;font-size:14px}
+.ok{color:#1E6B45}.ng{color:#B42318;font-weight:700}
+iframe{width:1000px;height:700px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<h1>특이민원 내비게이터 자동점검</h1>
+<p>배포 파일을 아래 틀에서 열어 화면 이동·종결 판단·역할·링크·저장소 사용 여부를 자동으로 시험합니다. Edge·Chrome에서 이 파일을 열면 결과가 표시됩니다.</p>
+<div id="sum"></div>
+<ol id="out"></ol>
+<iframe id="f" src="../배포/특이민원 현장대응 내비게이터.html"></iframe>
+<script>
+const out=document.getElementById('out');let pass=0,fail=0;
+const log=(ok,msg)=>{const li=document.createElement('li');li.className=ok?'ok':'ng';li.textContent=(ok?'합격 ':'불합격 ')+msg;out.appendChild(li);ok?pass++:fail++};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const F=()=>document.getElementById('f').contentWindow;
+const D=()=>F().document;
+const q=s=>D().querySelector(s),qa=s=>[...D().querySelectorAll(s)];
+async function go(h){F().location.hash=h;await wait(120)}
+async function click(el){el.click();await wait(120)}
+const btnText=t=>qa('button').find(b=>b.textContent.trim()===t);
+
+async function run(){
+ await wait(600);
+ const W=F();
+ const src=[...D().scripts].map(s=>s.textContent).find(t=>t.includes('const DATA = '));
+ const DATA=JSON.parse(src.slice(src.indexOf('const DATA = ')+13,src.indexOf(';\n\n(function')));
+ const Q=DATA.repeat_check.questions;
+ log(!!q('#pt'),'첫 화면 표시');
+ log(W.document.querySelectorAll('.ch').length===DATA.meta.channels.length,'채널 카드 수 일치');
+
+ // 모든 상황 화면
+ for(const s of DATA.situations){
+  await go('#sit/'+s.id);
+  const t=D().body.innerText;
+  if(s.link==='repeat_check'){log(q('.qcard')!=null,`${s.id} → 종결 판단 화면으로 연결`);continue}
+  const stepsN=qa('.stage .card').length;
+  log(stepsN===s.steps.length,`${s.id} 단계 카드 ${stepsN}/${s.steps.length}`);
+  const scriptsN=s.steps.reduce((a,x)=>a+(x.scripts||[]).length,0);
+  log(qa('.stage .script').length===scriptsN,`${s.id} 멘트 ${scriptsN}개 표시`);
+  log(!/undefined|null|\[object/.test(t),`${s.id} 빈 값 표시 없음`);
+  log(!!q('.ref'),`${s.id} 근거 표시`);
+  for(const n of (s.next||[])){const a=qa('.next a').find(x=>x.getAttribute('href').includes(encodeURIComponent(n.id)));log(!!a,`${s.id} → ${n.id} 연계 링크`)}
+ }
+ // 연계 이동 후 '이전 상황' 표시
+ await go('#sit/F2/from/F1');log(!!q('.from')&&q('.from').textContent.includes('폭언'),'연계 이동 시 이전 상황 표시');
+
+ // 역할: 카드 없는 경우 안내
+ await go('#sit/T2');await click(D().querySelector('[data-role="peer"]'));
+ log(!!q('.rolemiss'),'역할 카드 없음 안내(T2·동료)');
+ log(qa('.card.mine').length===0,'T2 동료 강조 카드 0');
+ await click(D().querySelector('[data-role="staff"]'));
+ log(qa('.card.mine').length>0,'담당자로 바꾸면 강조 카드 표시');
+
+ // 종결 판단 전 경로
+ const expect=(path)=>{for(let i=0;i<path.length;i++){const qq=Q[i];if(qq.result)return['ok',qq.result[path[i]]];if(path[i]===qq.stop_if)return['stop',qq.stop_msg]}return['q',null]};
+ const paths=[['yes'],['no','no'],['no','yes','no'],['no','yes','yes','no'],['no','yes','yes','yes','yes'],['no','yes','yes','yes','no']];
+ for(const p of paths){
+  await go('#support');await go('#repeat');
+  log(q('.qcard .prog')&&q('.qcard .prog').textContent.startsWith('질문 1'),`종결 판단 다시 들어오면 질문 1부터 (${p.join('-')})`);
+  for(const a of p){await click(q(`[data-ans="${a}"]`));await wait(300)}
+  const [type,msg]=expect(p);
+  const r=q('.result');
+  log(r&&r.classList.contains(type)&&r.textContent.includes(msg),`종결 판단 경로 ${p.map(x=>x==='yes'?'예':'아니오').join('→')} = ${msg}`);
+ }
+ // 이전 질문·지나온 답
+ await click(q('[data-restart]'));
+ await wait(400);await click(q('[data-ans="no"]'));await wait(400);await click(q('[data-ans="yes"]'));
+ log(q('.qcard .prog').textContent.startsWith('질문 3'),'두 번 답하면 질문 3');
+ await click(btnText('이전 질문'));
+ log(q('.qcard .prog').textContent.startsWith('질문 2'),'이전 질문 동작');
+ await click(qa('.trail button')[0]);
+ log(q('.qcard .prog').textContent.startsWith('질문 1'),'지나온 답 눌러 질문 1로');
+ // 연타
+ await wait(400);const y=q('[data-ans="no"]');y.click();await wait(30);const y2=q('[data-ans="yes"]');y2.click();await wait(150);
+ log(q('.qcard .prog').textContent.startsWith('질문 2'),'답 연타해도 한 질문만 진행');
+
+ // 서식 바로가기
+ await go('#tpl/N1');log(!!q('#tpl-N1.hit'),'서식 바로가기(#tpl/N1) 강조');
+ log(qa('.tpl').length===DATA.templates.length,'서식 수 일치');
+ // 기타 화면
+ for(const h of ['#support','#kit','#unlisted','#ch/%EC%A0%84%ED%99%94']){await go(h);log(!!q('#pt')&&!/undefined/.test(D().body.innerText),`${decodeURIComponent(h)} 화면 표시`)}
+ await go('#없는화면');log(!!q('.notice'),'없는 주소 → 처음 화면 + 안내');
+ // 모든 내부 링크
+ await go('');const hrefs=new Set();
+ for(const s of DATA.situations){await go('#sit/'+s.id);qa('a[href^="#"]').forEach(a=>hrefs.add(a.getAttribute('href')))}
+ let broken=[];for(const h of hrefs){if(h==='#'||h==='#app')continue;await go(h);if(q('.notice'))broken.push(h)}
+ log(broken.length===0,`내부 링크 ${hrefs.size}개 끊김 ${broken.length}건 ${broken.join(' ')}`);
+ // 글자 크기
+ const dn=q('[data-font="-1"]'),up=q('[data-font="1"]');
+ for(let i=0;i<5;i++)up.click();await wait(50);log(up.disabled&&!dn.disabled,'글자 최대에서 + 비활성');
+ for(let i=0;i<5;i++)dn.click();await wait(50);log(dn.disabled&&!up.disabled,'글자 최소에서 − 비활성');
+ up.click();
+ // 복사(성공 또는 실패 안내 둘 중 하나)
+ await go('#sit/T1');await click(q('.copy'));await wait(1200);
+ log(/복사/.test(q('#toast').textContent),'복사 버튼 안내 표시: '+q('#toast').textContent);
+ // 저장소
+ let ls=0;try{ls=F().localStorage.length+F().sessionStorage.length}catch(e){ls=0}
+ log(ls===0&&D().cookie==='','브라우저 저장소·쿠키 사용 없음');
+ // 외부 요청 차단 정책
+ log(!!D().querySelector('meta[http-equiv="Content-Security-Policy"]'),'외부 연결 차단 정책(CSP) 적용');
+ document.getElementById('sum').innerHTML=`<b class="${fail?'ng':'ok'}">합격 ${pass} · 불합격 ${fail}</b>`;
+ document.title=`자동점검 결과 합격${pass} 불합격${fail}`;
+}
+run().catch(e=>{log(false,'점검 중 오류: '+e.message);document.title='자동점검 오류 '+e.message});
+</script>
+</body>
+</html>

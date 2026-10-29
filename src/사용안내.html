@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{{title}} 사용 안내</title>
+<style>
+@page{size:A4;margin:13mm 14mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:9.6pt;line-height:1.5;color:#1A2230;word-break:keep-all}
+h1{font-size:16pt;margin:0;color:#1B3A6B;letter-spacing:-.02em}
+.sub{color:#4F5A6B;font-size:9pt;margin:2px 0 10px;padding-bottom:8px;border-bottom:2px solid #1B3A6B}
+h2{font-size:10.6pt;margin:11px 0 4px;color:#1B3A6B;display:flex;align-items:center;gap:6px}
+h2 .n{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#1B3A6B;color:#fff;font-size:8.5pt;align-items:center;justify-content:center}
+p{margin:0 0 4px}
+ul,ol{margin:2px 0 0;padding-left:17px}
+li{margin:1px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid #D3D9E1;border-radius:6px;padding:7px 10px}
+.warn{background:#FDEEEC;border:1px solid #B42318;border-radius:6px;padding:6px 10px;color:#6B1A12;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:9pt}
+th,td{border:1px solid #D3D9E1;padding:3px 7px;text-align:left;vertical-align:top}
+th{background:#EEF3FA;width:26%}
+.foot{margin-top:10px;padding-top:6px;border-top:1px solid #D3D9E1;font-size:8.6pt;color:#4F5A6B;display:flex;justify-content:space-between;gap:10px}
+b.k{color:#1B3A6B}
+</style>
+</head>
+<body>
+<h1>{{title}} 사용 안내</h1>
+<div class="sub">특이민원이 발생했을 때 「민원인의 위법행위 및 반복민원 대응지침」에 따른 상황별 대응 절차, 안내 멘트, 역할 분담, 근거를 한 화면에 보여 주는 프로그램입니다.</div>
+
+<h2><span class="n">1</span>여는 방법 — 설치·인터넷 연결 필요 없음</h2>
+<div class="two">
+ <div class="box">
+  <ol>
+   <li>붙임 파일 <b class="k">「{{file}}」</b> 하나를 PC에 저장합니다.</li>
+   <li>파일을 더블클릭하면 <b>Microsoft Edge 또는 Chrome</b>에서 열립니다.</li>
+   <li>다른 프로그램으로 열리면: 파일 오른쪽 클릭 → 연결 프로그램 → Microsoft Edge</li>
+  </ol>
+ </div>
+ <div class="box">
+  <ul>
+   <li><b>업무망(망분리) PC에서 그대로 사용</b>할 수 있습니다. 외부 연결이 없는 파일 하나입니다.</li>
+   <li>열리지 않으면 기관 문서보안(DRM)이 적용되었는지 정보보안 담당과 확인하십시오.</li>
+   <li>휴대폰보다 <b>PC 사용을 권장</b>합니다.</li>
+  </ul>
+ </div>
+</div>
+
+<h2><span class="n">2</span>화면 구성과 쓰는 법</h2>
+<table>
+ <tr><th>빨간 띠(맨 위)</th><td>위험하면 먼저 <b>경찰 112 · 소방 119 · 비상벨 · 안전요원 호출</b>. 모든 화면에 항상 표시됩니다.</td></tr>
+ <tr><th>"나는" 역할 선택</th><td>담당자 · 동료 · 관리자(팀장·부서장) · 전담팀 중 고르면 <b>내 할 일이 굵은 테두리로 강조</b>됩니다. 다른 역할의 할 일도 함께 보여 줍니다.</td></tr>
+ <tr><th>경로 → 상황 선택</th><td>전화 · 대면 · 문서·온라인 중 고른 뒤 상황(총 {{sits}}개)을 누릅니다. 맞는 상황이 없으면 "목록에 없는 상황인가요?"를 누릅니다.</td></tr>
+ <tr><th>상황 화면</th><td>단계별 할 일(체크 표시), <b>안내 멘트와 [복사]</b>, 상황이 바뀌면 이동할 화면, 상황이 끝난 뒤 역할별 조치, 관련 법조, 근거</td></tr>
+ <tr><th>바로가기</th><td>반복민원 종결 판단(질문 5개로 요건 점검·3단계 처리 흐름) · 보호·지원 · 법적대응 준비 · 서식·멘트(경고문·통지문 등 복사)</td></tr>
+ <tr><th>글자 크기·인쇄</th><td>오른쪽 위 [가−][가+]로 글자 크기 조절. [인쇄]를 누르면 보고 있는 상황이 <b>A4 2쪽</b>으로 인쇄되어 민원실 비치용으로 쓸 수 있습니다.</td></tr>
+</table>
+
+<h2><span class="n">3</span>기관 민원총괄부서에 요청드리는 사항</h2>
+<ul>
+ <li>기관 업무포털·게시판, 공유 폴더에 게시하고 <b>민원실·대민부서 PC 바탕화면에 저장</b>하도록 안내해 주십시오.</li>
+ <li>비상대응팀 교육·모의훈련 때 상황 화면을 함께 활용해 주십시오(상황별 인쇄물 비치 권장).</li>
+ <li><b>내용을 고쳐 다시 배포하지 마십시오.</b> 행정안전부 배포본만 사용하고, 새 버전이 배포되면 이전 파일은 삭제해 주십시오.</li>
+ <li>통화·면담 권장시간, 출입제한 기간, 법무부서·전담팀 연락처 등 <b>기관별 기준은 별도로 안내</b>해 주십시오.</li>
+</ul>
+
+<div class="warn"><b>유의</b> · 이 프로그램은 지침의 대응 절차를 안내하는 참고용입니다. 법적 대응 여부와 적용 법조는 기관 법적대응 전담부서와 협의하여 결정합니다. 화면에서 누른 내용은 저장·전송되지 않으며, 민원인 개인정보를 입력하지 마십시오.</div>
+
+<div class="foot"><span>{{publisher}} · 버전 {{version}}({{updated}}) · 법령 확인 {{laws}}</span><span>오류 신고·개선 의견 {{phone}}</span></div>
+</body>
+</html>
