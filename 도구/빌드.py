@@ -15,6 +15,8 @@ SRC = ROOT / "src" / "app.html"
 DATA = ROOT / "navigator_data.json"
 OUT_DIR = ROOT / "배포"
 OUT = OUT_DIR / "특이민원 현장대응 내비게이터.html"
+# GitHub Pages(main 브랜치 /docs 폴더)로 여는 같은 파일. 웹 주소에 한글 파일명이 들어가지 않게 index.html로 둔다.
+PAGES = ROOT / "docs" / "index.html"
 MARK = "/*__DATA__*/"
 MAX_BYTES = 500 * 1024
 
@@ -152,6 +154,9 @@ def main():
     print(f"배포 파일: {OUT.relative_to(ROOT)} ({size / 1024:.0f}KB)")
     if size > MAX_BYTES:
         print(f"주의: 파일 크기가 기준({MAX_BYTES // 1024}KB)을 넘었습니다.")
+    PAGES.parent.mkdir(exist_ok=True)
+    PAGES.write_text(html, encoding="utf-8")
+    print(f"웹 배포 파일: {PAGES.relative_to(ROOT)}")
 
     build_guide(d)
     subprocess.run([sys.executable, str(ROOT / "도구" / "검수엑셀_생성.py")], check=True)
