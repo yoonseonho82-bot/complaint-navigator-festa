@@ -218,6 +218,9 @@ async function run(){
  // 저장소
  let ls=0;try{ls=F().localStorage.length+F().sessionStorage.length}catch(e){ls=0}
  log(ls===0&&D().cookie==='','브라우저 저장소·쿠키 사용 없음');
+ // 글꼴: 파일 안에 넣은 글꼴이 실제로 쓰이는지
+ await D().fonts.ready;const fs=[...D().fonts].filter(f=>/NaviGov/.test(f.family));
+ log(fs.length===2&&fs.every(f=>f.status==='loaded')&&/NaviGov/.test(F().getComputedStyle(D().body).fontFamily),'내장 글꼴(보통·굵게) 적용');
  // 외부 요청 차단 정책
  log(!!D().querySelector('meta[http-equiv="Content-Security-Policy"]'),'외부 연결 차단 정책(CSP) 적용');
  document.getElementById('sum').innerHTML=`<b class="${fail?'ng':'ok'}">합격 ${pass} · 불합격 ${fail}</b>`;

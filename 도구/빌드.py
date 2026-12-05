@@ -162,7 +162,7 @@ def main():
         sys.exit("화면 원본에서 데이터 넣을 자리를 찾지 못했습니다.")
     payload = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    html = src.replace(MARK, payload)
+    html = src.replace(MARK, payload).replace(FONT_MARK, font_css(src + DATA.read_text(encoding="utf-8")))
     OUT_DIR.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     size = OUT.stat().st_size
@@ -175,6 +175,47 @@ def main():
 
     build_guide(d)
     subprocess.run([sys.executable, str(ROOT / "도구" / "검수엑셀_생성.py")], check=True)
+
+
+FONT_MARK = "/*__FONT__*/"
+FONT_DIR = ROOT / "도구" / "글꼴"
+FONT_NAME = "NaviGov Sans"
+
+
+def font_css(text):
+    """Pretendard GOV에서 화면에 쓰인 글자만 골라 HTML 안에 넣는다(인터넷 없는 PC에서도 같은 글꼴).
+    Pretendard는 OFL '예약 글꼴 이름'이라 글자를 골라 담은 변형본은 다른 이름(NaviGov Sans)으로 바꾼다."""
+    try:
+        from fontTools import subset
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        print("주의: fontTools가 없어 글꼴을 넣지 않았습니다(pip install fonttools brotli). 맑은 고딕으로 표시됩니다.")
+        return ""
+    import base64
+    import io
+    chars = {c for c in text if ord(c) > 126} | {chr(i) for i in range(32, 127)} | set("○●·…‘’“”→←↓※①②③④⑤ⓘ")
+    css = ["/* 글꼴: Pretendard GOV(© Kil Hyung-jin, SIL OFL 1.1, 도구/글꼴/LICENSE.txt)에서 화면에 쓰인 글자만 담아 이름을 바꿈 */"]
+    for name, weight in (("Regular", 400), ("Bold", 700)):
+        font = TTFont(FONT_DIR / f"PretendardGOV-{name}.woff2")
+        opts = subset.Options()
+        opts.flavor = "woff2"
+        opts.name_IDs = ["*"]
+        opts.layout_features = ["kern", "liga", "calt", "ccmp", "locl"]
+        sub = subset.Subsetter(opts)
+        sub.populate(text="".join(chars))
+        sub.subset(font)
+        for r in font["name"].names:
+            if r.nameID in (1, 3, 4, 6, 16, 17, 21, 22):
+                s = r.toUnicode()
+                r.string = s.replace("Pretendard GOV", FONT_NAME).replace("PretendardGOV", FONT_NAME.replace(" ", "")).replace("Pretendard", FONT_NAME)
+        buf = io.BytesIO()
+        font.flavor = "woff2"
+        font.save(buf)
+        b64 = base64.b64encode(buf.getvalue()).decode()
+        css.append(f"@font-face{{font-family:'{FONT_NAME}';font-weight:{weight};font-style:normal;font-display:block;"
+                   f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
+    print(f"글꼴: {FONT_NAME} {len(chars)}자 포함")
+    return "\n".join(css)
 
 
 GUIDE_SRC = ROOT / "src" / "사용안내.html"
