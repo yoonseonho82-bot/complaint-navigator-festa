@@ -106,6 +106,21 @@ def check(d):
             for x in g["items"]:
                 if not x.get("ref"):
                     errors.append(f"마음 돌봄 '{g['title']}': 근거 없는 항목")
+    # 대응 기록·통화 타이머·모의훈련
+    for key in ("record", "drill"):
+        if not m.get(key):
+            errors.append(f"meta.{key} 비어 있음")
+    for s in d["situations"]:
+        if not s.get("link") and not s.get("report_type"):
+            errors.append(f"{s['id']}: 보고서 문안용 유형(report_type) 없음")
+        t = s.get("timer")
+        if t:
+            labels = [sc["label"] for x in s["steps"] for sc in x.get("scripts", [])]
+            for lb in t["warn_labels"] + t["end_labels"]:
+                if not any(l.startswith(lb) for l in labels):
+                    errors.append(f"{s['id']}: 타이머가 강조할 멘트 '{lb}' 없음")
+            if t["default"] not in t["options"] or min(t["options"]) <= t["warn_before"]:
+                errors.append(f"{s['id']}: 타이머 권장시간 값 오류")
     if not m.get("contact", {}).get("phone"):
         errors.append("오류 신고·개선 의견 전화번호(meta.contact.phone) 비어 있음")
     for path, text in strings(d):

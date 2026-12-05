@@ -348,6 +348,62 @@ footer details summary{cursor:pointer;min-height:36px}
  a{color:#000;text-decoration:none}
  footer{margin-top:12px}
 }
+/* 대응 기록 · 통화 타이머 · 모의훈련 */
+.rec{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 14px;margin:18px 0}
+.rec .rh{display:flex;align-items:baseline;gap:8px}
+.rec .rh h2{margin:0}
+.rec .cnt{font-size:.85rem;color:var(--sub)}
+.rec .tl{list-style:none;margin:0 0 10px;padding:0;border-left:2px solid var(--line)}
+.rec .tl li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:4px 0 4px 12px;position:relative}
+.rec .tl li::before{content:'';position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.rec time{font-weight:700;font-variant-numeric:tabular-nums}
+.rec .tx small{color:var(--sub)}
+.rec .badge{position:static;font-size:.75rem}
+.rec .empty{color:var(--sub);margin:0 0 10px}
+.rec .memo{display:flex;gap:6px;flex-wrap:wrap}
+.rec .memo input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.rec .btnrow{margin-top:10px}
+.rec .tpl{margin-top:12px}
+.rec .tpl h3{margin:0;font-size:1rem}
+.rec pre.tsv{white-space:pre;overflow-x:auto;font-size:.8rem}
+.btn.ghost{border-color:var(--line);color:var(--sub)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--navy2);color:#fff}
+.timer{background:#fff;border:2px solid var(--navy2);border-radius:10px;padding:10px 14px;margin:14px 0}
+.timer .th{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timer h2{margin:0;font-size:1.05rem}
+.timer select{min-height:40px;border:1px solid var(--line);border-radius:6px;padding:0 6px;font:inherit}
+.timer .clock{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
+.timer .tmsg{margin:6px 0 0;font-size:.92rem}
+.timer.p1{border-color:#C77700;background:#FFF6E5}
+.timer.p1 .clock{color:#8A5300}
+.timer.p2{border-color:var(--danger);background:var(--danger-bg)}
+.timer.p2 .clock{color:var(--danger)}
+.script.due{outline:3px solid #F2A900;background:#FFF6DA}
+.script.due .lb::after{content:' ← 지금';color:#8A5300}
+.drillsits{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.dsit{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;display:flex;flex-direction:column}
+.dsit small{color:var(--sub);font-size:.8rem}
+h3.dch{margin:14px 0 6px;font-size:1rem;color:var(--sub)}
+.dprog{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0;color:var(--sub)}
+.dprog .dsc{margin-left:auto}
+.dquote{margin:10px 0 0;padding:10px 12px;background:#F0F4FA;border-left:4px solid var(--navy2);border-radius:6px}
+.dopts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.dopts button{text-align:left;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.dopts button:not(:disabled):hover{border-color:var(--navy2)}
+.dopts button.ok{border:2px solid var(--ok);background:var(--ok-bg);font-weight:700}
+.dopts button.ng{border:2px solid var(--danger);background:var(--danger-bg)}
+.dopts button:disabled{color:var(--ink);cursor:default}
+.dres{text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.dres .big{font-size:2.4rem;font-weight:700;color:var(--navy2)}
+.drillban{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 18px;background:var(--navy-bg);border:1px solid #BFD0E8;border-left:5px solid var(--navy2);border-radius:10px;text-decoration:none;color:var(--ink)}
+.drillban:hover{border-color:var(--navy2)}
+.drillban .ic{flex:none;display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--navy2);color:#fff;align-items:center;justify-content:center}
+.drillban .tx{flex:1;display:flex;flex-direction:column;line-height:1.4}
+.drillban .tx b{font-size:1.08rem;color:var(--navy)}
+.drillban .tx small{font-size:.85rem;color:var(--sub)}
+.drillban .go{flex:none;font-weight:700;color:var(--navy2);white-space:nowrap}
+@media print{.drillban{display:none}}
 </style>
 </head>
 <body>
@@ -408,7 +464,7 @@ const KNOW={};((M.know||{}).items||[]).forEach(s=>KNOW[s.id]=s);
 const sitHref=s=>s.link==='repeat_check'?'#repeat':'#sit/'+encodeURIComponent(s.id);
 
 // ---------- 상태(저장하지 않음) ----------
-const st={role:'staff',font:1,route:null,prevRoute:null,rq:{i:0,ans:[],done:null},lastAns:0,copies:[],firstRender:true};
+const st={log:[],done:new Set(),curSit:null,report:false,timer:null,tmin:null,tspeed:1,drill:null,role:'staff',font:1,route:null,prevRoute:null,rq:{i:0,ans:[],done:null},lastAns:0,copies:[],firstRender:true};
 
 // ---------- 공통 ----------
 let toastT;
@@ -455,6 +511,7 @@ function home(ch,notice){
  }
  h+=`<h2>바로가기</h2><div class="grid">`+(M.shortcuts||[]).map(s=>`<a class="sc" href="#${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></a>`).join('')+`</div>`;
  if(M.know)h+=`<h2>${esc(M.know.title)}</h2><div class="grid">`+M.know.items.map(s=>`<a class="sc know" href="#${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.desc)}</small></a>`).join('')+`</div>`;
+ if(DR)h+=drillBanner();
  h+=`<details class="box" open><summary>특이민원 대응 공통 원칙 ${DATA.principles.length}가지</summary><div><ol class="pr">`+DATA.principles.map(p=>`<li>${esc(p.text)}${ref(p.ref)}</li>`).join('')+`</ol></div></details>`;
  return h;
 }
@@ -475,12 +532,12 @@ function scriptBox(x){
 function stepCard(x,checkable){
  const mine=x.role===st.role;
  const acts=checkable
-  ?`<ul class="acts">`+x.actions.map(a=>`<li><label><input type="checkbox">${esc(a)}</label></li>`).join('')+`</ul>`
+  ?`<ul class="acts">`+x.actions.map(a=>`<li><label><input type="checkbox" data-act="${esc(x.role)}"${recHas(a)?' checked':''}>${esc(a)}</label></li>`).join('')+`</ul>`
   :`<ul class="plain">`+x.actions.map(a=>`<li>${esc(a)}</li>`).join('')+`</ul>`;
  return `<div class="card ${mine?'mine':'other'}"><span class="badge r-${esc(x.role)}">${esc(ROLE[x.role].name)}</span><h3>${esc(x.title)}</h3>${mine?'<span class="minetag">· 내 할 일</span>':''}${acts}${(x.scripts||[]).map(scriptBox).join('')}</div>`;
 }
 function situation(id,from){
- const s=SIT[id];
+ const s=SIT[id];st.curSit=id;
  let h=`<div class="crumb noprint"><a href="#">처음</a> › <a href="#ch/${encodeURIComponent(s.channel)}">${esc(s.channel)}</a></div>`;
  if(from&&SIT[from])h+=`<div class="from noprint">‘${esc(SIT[from].name)}’(${esc(SIT[from].channel)})에서 이동했습니다 · <a href="#sit/${encodeURIComponent(from)}">돌아가기</a></div>`;
  h+=pageTitle(`${s.channel} · ${s.name}`);
@@ -493,7 +550,9 @@ function situation(id,from){
  h+=`<h2 style="margin-top:4px">지금 할 일</h2>`;
  if(!s.steps.some(x=>x.role===st.role))h+=`<div class="rolemiss">이 상황에서 ${esc(ROLE[st.role].name)}이(가) 맡는 단계는 없습니다. 아래 다른 역할의 할 일을 참고하십시오.</div>`;
  const groups=[];s.steps.forEach(x=>{const g=groups[groups.length-1];if(g&&g.stage===x.stage)g.items.push(x);else groups.push({stage:x.stage,items:[x]})});
+ if(s.timer)h+=timerPanel();
  h+=groups.map(g=>`<div class="stage"><div class="num"><span aria-hidden="true">${g.stage}</span><span class="sr">${g.stage}단계</span></div><div class="cards${g.items.length>1?' multi':''}">${g.items.map(x=>stepCard(x,true)).join('')}</div></div>`).join('');
+ h+=recPanel();
  if((s.next||[]).length)h+=`<h2 class="noprint">상황이 이렇게 바뀌면</h2><div class="next noprint">`+s.next.map(n=>`<a href="#sit/${encodeURIComponent(n.id)}/from/${encodeURIComponent(s.id)}"><span class="w">${esc(n.when)}</span><span aria-hidden="true">→</span><span class="n">${esc(SIT[n.id].name)}</span></a>`).join('')+`</div>`;
  const fq=FAQ.filter(f=>(f.situations||[]).includes(s.id));
  if(fq.length)h+=`<div class="faqbox"><h2 style="margin:4px 0 0">${esc(M.faq_title)}<span class="cnt">관련 질의응답 ${fq.length}개 · 질문을 누르면 답이 펼쳐집니다</span></h2>`+fq.map(f=>faqItem(f,false,false)).join('')+`</div>`;
@@ -501,7 +560,7 @@ function situation(id,from){
  if(ak.length)h+=`<h2>상황이 끝난 뒤</h2><div class="after">`+ak.map(k=>{const c=stepCard({role:k,title:'사후 조치',actions:af[k]},false);return k==='staff'&&DATA.care?c.replace(/<\/div>$/,`<a class="carelink" href="#care"><span class="cl-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="cl-tx"><b>${esc(DATA.care.title)}</b><small>${esc(DATA.care.link_desc)}</small></span><span class="cl-go" aria-hidden="true">›</span></a></div>`):c}).join('')+`</div>`;
  if((s.laws||[]).length)h+=`<details class="box law-d"><summary>관련 법조 ${s.laws.length}개</summary><div><p class="hint" style="margin:0 0 6px">${esc(M.law_notice)} · 법령 확인: ${esc(M.laws_verified)}</p>`+s.laws.map(k=>{const l=LAW[k];return `<div class="law"><b>${esc(l.name)}</b><dl><dt>행위</dt><dd>${esc(l.what)}</dd><dt>법정형</dt><dd>${esc(l.penalty)}</dd>${l.note?`<dt>유의</dt><dd>${esc(l.note)}</dd>`:''}</dl></div>`}).join('')+`</div></details>`;
  h+=`<p>${ref(s.ref)}</p>`;
- h+=`<div class="links noprint"><a href="#support">보호·지원</a><a href="#kit">법적대응 준비</a><a href="#tpl">서식·멘트</a><a href="#unlisted">목록에 없는 상황</a></div>`;
+ h+=`<div class="links noprint"><a href="#support">보호·지원</a><a href="#kit">법적대응 준비</a><a href="#tpl">서식·멘트</a>${DRILLABLE.includes(s)?`<a href="#drill/${encodeURIComponent(s.id)}">${esc(DR.link)}</a>`:''}<a href="#unlisted">목록에 없는 상황</a></div>`;
  return h;
 }
 
@@ -674,6 +733,150 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-chkreset]');if(!b)return;const id=b.dataset.chkreset;document.querySelectorAll(`input[data-chk="${id}"]`).forEach(i=>i.checked=false);scoreCheck(id);
 });
 
+// ---------- 대응 기록·통화 타이머·모의훈련 (저장·전송하지 않음) ----------
+const RC=M.record,DR=M.drill;
+const pad2=n=>String(n).padStart(2,'0');
+const today=()=>{const n=new Date();return `${n.getFullYear()}. ${n.getMonth()+1}. ${n.getDate()}.`};
+const sitName=id=>SIT[id]?`${SIT[id].channel} · ${SIT[id].name}`:'';
+const recHas=a=>st.done.has(st.curSit+'|'+a);
+function logAdd(k,text,role,sit){st.log.push({t:hhmm(),sit:sit||st.curSit,role:role||st.role,k,text});refreshRec()}
+
+// 대응 기록: 체크한 할 일·사용한 멘트·메모를 시각과 함께 모아 보고서 문안을 만든다
+const recLine=x=>`${x.t} [${ROLE[x.role]?ROLE[x.role].name:''}] ${x.text}`;
+function recSits(){return [...new Set(st.log.map(x=>x.sit))].filter(id=>SIT[id])}
+function reportText(){
+ const L=st.log,S=recSits(),first=SIT[S[0]],span=`${L[0].t}~${L[L.length-1].t}`;
+ // 대응지침 붙임9 특이민원 발생보고서 항목 순서
+ return [`[${RC.report_title}]`,`발생일자: ${today()} ${span}`,'부서 / 부서장: ○○과 / ○○○',`특이민원 유형: ${S.map(id=>SIT[id].report_type||'기타').join(', ')}`,'민원인 전화번호: (필요 시 기재)','담당자 / 전화번호 / 담당업무: ○○○ / ○○○-○○○○ / ○○',
+  '특이민원 발생요지(6하원칙):',`- 언제: ${today()} ${L[0].t}경`,`- 어디서: ${first?RC.place[first.channel]:''}`,`- 무엇을: ${S.map(sitName).join(' → ')}`,'- 대응 경과:',...L.map(x=>'  '+recLine(x)),
+  '담당자 의견:','부서장 의견:','관련부서 요청사항:','※ 필요 시 작성하여 법적대응 전담부서에 제출(대응지침 붙임9)'].join('\n');
+}
+function ledgerText(){
+ const L=st.log,S=recSits(),first=SIT[S[0]];
+ // 대응지침 붙임12 위법행위 관리대장 열 순서(엑셀에 붙여 넣도록 탭으로 구분)
+ const head=['연번','소속','부서명','피해직원(직급)','위법행위 구분','행위수단','발생일','발생장소','민원인(성별/나이)','발생내용','조치사항','기타 특이사항'];
+ const row=['','○○','○○과','○○○(○급)',S.map(id=>SIT[id].report_type||'기타').join(', '),first?RC.means[first.channel]:'',today(),first?RC.place[first.channel]:'','',
+  [S.map(sitName).join(' → '),...L.filter(x=>x.k==='memo').map(x=>x.text)].join(' / '),L.filter(x=>x.k!=='memo').map(recLine).join(' / '),''];
+ return head.join('\t')+'\n'+row.map(v=>String(v).replace(/\s+/g,' ')).join('\t');
+}
+function recPanel(){
+ const L=st.log;
+ let h=`<section class="rec noprint" id="rec"><div class="rh"><h2>${esc(RC.title)}</h2><span class="cnt">${L.length}건</span></div><p class="hint" style="margin:0 0 8px">${esc(RC.hint)}</p>`;
+ h+=L.length?`<ol class="tl">`+L.map(x=>`<li><time>${esc(x.t)}</time><span class="badge r-${esc(x.role)}">${esc(ROLE[x.role]?ROLE[x.role].name:'')}</span><span class="tx">${esc(x.text)}${x.sit!==st.curSit&&SIT[x.sit]?` <small>(${esc(SIT[x.sit].name)})</small>`:''}</span></li>`).join('')+`</ol>`:`<p class="empty">${esc(RC.empty)}</p>`;
+ h+=`<div class="memo"><label class="sr" for="memo">메모</label><input id="memo" type="text" maxlength="200" autocomplete="off" placeholder="${esc(RC.memo_placeholder)}"><button type="button" class="btn sm" data-memo>추가</button></div>`;
+ h+=`<div class="btnrow"><button type="button" class="btn" data-report${L.length?'':' disabled'}>${esc(RC.report_button)}</button>${L.length?'<button type="button" class="btn sm ghost" data-logclear>기록 지우기</button>':''}</div>`;
+ if(st.report&&L.length){
+  const r=reportText(),g=ledgerText();
+  h+=`<div class="tpl"><div class="hd"><h3>${esc(RC.report_title)} <span class="hint">${esc(RC.report_ref)}</span></h3>${copyBtn(r,RC.report_title)}</div><pre>${esc(r)}</pre></div>`;
+  h+=`<div class="tpl"><div class="hd"><h3>${esc(RC.ledger_title)} <span class="hint">${esc(RC.ledger_ref)}</span></h3>${copyBtn(g,RC.ledger_title)}</div><pre class="tsv">${esc(g)}</pre></div><p class="hint">${esc(RC.fill_note)}</p>`;
+ }
+ return h+`</section>`;
+}
+function refreshRec(){const el=$('#rec');if(el)el.outerHTML=recPanel()}
+function addMemo(){const i=$('#memo');const v=i&&i.value.trim();if(!v)return;logAdd('memo','메모: '+v);const n=$('#memo');if(n)n.focus()}
+
+// 통화 타이머: 권장시간 5분 전·초과 시 해당 멘트를 강조한다(소리 없음)
+let tick=null;
+const TM=()=>(SIT.T2||{}).timer;
+const tEl=()=>st.timer?Math.floor((Date.now()-st.timer.start)/1000*st.tspeed):0;
+const tPhase=()=>{if(!st.timer)return 0;const e=tEl(),m=st.timer.min;return e>=m*60?2:e>=(m-TM().warn_before)*60?1:0};
+const tFill=(s,m)=>s.replace(/\{min\}/g,m).replace(/\{warn\}/g,m-TM().warn_before);
+function tMsg(){const t=TM(),m=st.timer?st.timer.min:st.tmin||t.default;return tFill(st.timer?[t.running,t.warn,t.over][tPhase()]:t.idle,m)}
+function timerPanel(){
+ const t=TM(),m=st.timer?st.timer.min:st.tmin||t.default,e=tEl();
+ return `<section class="timer noprint p${tPhase()}" id="timer"><div class="th"><h2>${esc(t.title)}</h2><label>${esc(t.label)} <select id="tmin"${st.timer?' disabled':''}>`+t.options.map(v=>`<option value="${v}"${v===m?' selected':''}>${v}분${v===t.example?'(지침 예시)':''}</option>`).join('')+`</select></label><span class="clock" id="clock">${pad2(Math.floor(e/60))}:${pad2(e%60)}</span><button type="button" class="btn sm" data-timer>${st.timer?'타이머 끄기':'통화 시작'}</button></div><p class="tmsg" id="tmsg" aria-live="polite">${esc(tMsg())}</p></section>`;
+}
+function applyDue(){const t=TM(),L=[[],t.warn_labels,t.end_labels][tPhase()];document.querySelectorAll('.stage .script').forEach(el=>{const lb=(el.querySelector('.lb')||{}).textContent||'';el.classList.toggle('due',L.some(l=>lb.includes('· '+l)))})}
+function tTick(){
+ if(!st.timer)return;
+ const p=tPhase();
+ if(p>st.timer.phase){
+  st.timer.phase=p;const m=st.timer.min;
+  logAdd('timer',p===1?`${m-TM().warn_before}분 경과 — 종료 예고 단계`:`권장시간 ${m}분 경과 — 통화 종료 단계`,'staff','T2');
+  toast(p===1?'종료 예고 멘트를 안내할 때입니다':'권장시간이 지났습니다');
+  const tp=$('#timer');if(tp)tp.outerHTML=timerPanel();applyDue();return;
+ }
+ const c=$('#clock');if(c){const e=tEl();c.textContent=`${pad2(Math.floor(e/60))}:${pad2(e%60)}`}
+}
+function timerToggle(){
+ if(st.timer){const e=tEl();clearInterval(tick);st.timer=null;logAdd('timer',`통화 타이머 끔(경과 ${Math.floor(e/60)}분 ${e%60}초)`,'staff','T2')}
+ else{const m=+($('#tmin')||{}).value||TM().default;st.tmin=m;st.timer={start:Date.now(),min:m,phase:0};tick=setInterval(tTick,250);logAdd('timer',`통화 시작 — 타이머 켬(권장시간 ${m}분)`,'staff','T2')}
+ const tp=$('#timer');if(tp)tp.outerHTML=timerPanel();applyDue();
+}
+
+// 모의훈련: 문제는 상황 데이터(단계 순서·역할·멘트·근거)에서 자동으로 만든다
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const DRILLABLE=DATA.situations.filter(s=>!s.link&&s.steps.length>=2);
+const orderText=s=>s.steps.map(x=>`${x.stage}단계 ${x.title}(${ROLE[x.role].name})`).join(' → ');
+function makeQs(s){
+ const Q=[],nm=`‘${s.channel} · ${s.name}’`,stages=[...new Set(s.steps.map(x=>x.stage))];
+ // 순서: 서로 다른 단계에서 하나씩 골라 가장 먼저 하는 일을 묻는다(같은 단계끼리는 섞지 않음)
+ if(stages.length>=2){
+  const ch=shuffle(stages).slice(0,3).sort((a,b)=>a-b).map(g=>pick(s.steps.filter(x=>x.stage===g))),opts=shuffle(ch);
+  Q.push({s:s.id,kind:'순서',q:`${nm} 상황에서 다음 중 가장 먼저 하는 일은?`,opts:opts.map(x=>`${x.title}(${ROLE[x.role].name})`),ans:opts.indexOf(ch[0]),exp:'대응 순서 · '+orderText(s),ref:s.ref});
+ }
+ // 역할: 제목에 역할이 드러나거나(팀장·동료) 같은 제목이 여럿인 단계는 묻지 않는다
+ s.steps.filter(x=>!/팀장|동료/.test(x.title)&&s.steps.filter(y=>y.title===x.title).length===1).forEach(x=>{
+  Q.push({s:s.id,kind:'역할',q:`${nm} 상황의 ‘${x.title}’ 단계는 누가 맡나요?`,opts:M.roles.map(r=>r.name),ans:M.roles.findIndex(r=>r.id===x.role),exp:`${ROLE[x.role].name} · `+x.actions.slice(0,2).join(' / '),ref:s.ref});
+ });
+ // 멘트: 매뉴얼 멘트를 보여 주고 어느 단계에서 쓰는지 묻는다(메신저 문구 제외)
+ s.steps.forEach(x=>(x.scripts||[]).filter(y=>!y.messenger).forEach(y=>{
+  const opts=shuffle([x,...shuffle(s.steps.filter(z=>z!==x)).slice(0,3)]);
+  Q.push({s:s.id,kind:'멘트',q:`다음 안내 멘트는 ${nm} 상황의 어느 단계에서 쓰나요?`,quote:fill(y.text),opts:opts.map(z=>`${z.stage}단계 · ${ROLE[z.role].name} · ${z.title}`),ans:opts.indexOf(x),exp:`${x.stage}단계 · ${ROLE[x.role].name} · ${x.title} — ‘${y.label}’`,ref:y.ref});
+ }));
+ return Q;
+}
+function drillStart(id){
+ let qs;
+ if(id)qs=shuffle(makeQs(SIT[id])).slice(0,DR.per_situation);
+ else{const by={};shuffle(DRILLABLE.flatMap(makeQs)).forEach(q=>(by[q.kind]=by[q.kind]||[]).push(q));qs=[];while(qs.length<DR.total&&Object.values(by).some(a=>a.length))Object.values(by).forEach(a=>{if(a.length&&qs.length<DR.total)qs.push(a.shift())});qs=shuffle(qs)}
+ st.drill={sit:id||null,qs,i:0,picked:null,score:0,wrong:[]};
+}
+const DRILL_IC='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>';
+function drillBanner(){return `<a class="drillban" href="#drill"><span class="ic" aria-hidden="true">${DRILL_IC}</span><span class="tx"><b>${esc(DR.title)}</b><small>${esc(DR.desc)}</small></span><span class="go" aria-hidden="true">시작 ›</span></a>`}
+function drillPage(){
+ const d=st.drill;
+ let h=backHome()+pageTitle(DR.title);
+ if(!d){
+  h+=`<p class="lead-text">${esc(DR.intro)}</p><div class="btnrow"><button type="button" class="btn primary" data-drill="">${esc(DR.all_button)}</button></div><h2>상황을 골라 훈련하기</h2>`;
+  return h+M.channels.map(c=>{const L=DRILLABLE.filter(s=>s.channel===c.id);return L.length?`<h3 class="dch">${esc(c.id)}</h3><div class="drillsits">`+L.map(s=>`<button type="button" class="dsit" data-drill="${esc(s.id)}"><b>${esc(s.name)}</b><small>최대 ${Math.min(DR.per_situation,makeQs(s).length)}문제</small></button>`).join('')+`</div>`:''}).join('');
+ }
+ if(d.i>=d.qs.length){
+  const n=d.qs.length;
+  h+=`<div class="dres" role="status"><div class="big">${d.score} / ${n}</div><p>${d.score===n?'모두 맞혔습니다.':'틀린 문제는 아래에서 상황 화면으로 바로 확인할 수 있습니다.'}</p></div>`;
+  if(d.wrong.length)h+=`<h2>다시 볼 문제</h2><ul class="plain">`+d.wrong.map(q=>`<li>${esc(q.q)}<br><b>정답</b> · ${esc(q.opts[q.ans])} <a href="#sit/${encodeURIComponent(q.s)}">상황 화면 보기 ›</a></li>`).join('')+`</ul>`;
+  return h+`<div class="btnrow"><button type="button" class="btn primary" data-drill="${esc(d.sit||'')}">같은 범위로 다시</button><button type="button" class="btn" data-drillhome>다른 상황 고르기</button></div>`;
+ }
+ const q=d.qs[d.i],done=d.picked!==null;
+ h+=`<div class="dprog"><span>문제 ${d.i+1} / ${d.qs.length}</span><span class="tag">${esc(q.kind)}</span><span class="dsc">맞힌 문제 ${d.score}</span></div>`;
+ h+=`<div class="qcard"><div class="q" id="dq" tabindex="-1">${esc(q.q)}</div>${q.quote?`<blockquote class="dquote">${esc(q.quote)}</blockquote>`:''}<div class="dopts" role="group" aria-labelledby="dq">`+q.opts.map((o,j)=>`<button type="button" data-dopt="${j}"${done?' disabled':''} class="${done?(j===q.ans?'ok':j===d.picked?'ng':''):''}">${esc(o)}</button>`).join('')+`</div>`;
+ if(done)h+=`<div class="result ${d.picked===q.ans?'ok':'stop'}" role="status"><div class="h">${d.picked===q.ans?'정답입니다':'정답은 ‘'+esc(q.opts[q.ans])+'’'}</div><p style="margin:4px 0 0">${esc(q.exp)}</p>${ref(q.ref)}</div><div class="btnrow"><button type="button" class="btn primary" data-dnext>${d.i+1<d.qs.length?'다음 문제':'결과 보기'}</button><a class="btn" href="#sit/${encodeURIComponent(q.s)}">상황 화면 보기</a></div>`;
+ return h+`</div>`;
+}
+
+document.addEventListener('change',e=>{
+ const t=e.target;if(!(t.matches&&t.matches('input[data-act]')))return;
+ const a=t.parentNode.textContent.trim(),key=st.curSit+'|'+a;
+ if(t.checked){st.done.add(key);logAdd('act',a,t.dataset.act);return}
+ st.done.delete(key);for(let i=st.log.length-1;i>=0;i--){const x=st.log[i];if(x.k==='act'&&x.sit===st.curSit&&x.text===a){st.log.splice(i,1);break}}refreshRec();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('copy')){const sc=b.closest('.stage .script');if(sc){const lb=sc.querySelector('.lb').textContent.replace('안내 멘트 · ','');logAdd('script',sc.classList.contains('msg')?'메신저로 도움 요청':`안내 멘트 ‘${lb}’ 안내`,(sc.closest('.card').querySelector('.badge').className.match(/r-(\w+)/)||[])[1])}return}
+ if(b.hasAttribute('data-memo')){addMemo();return}
+ if(b.hasAttribute('data-report')){st.report=true;refreshRec();const r=$('#rec .tpl');if(r)r.scrollIntoView({block:'nearest'});return}
+ if(b.hasAttribute('data-logclear')){st.log=[];st.done.clear();st.report=false;render(true);return}
+ if(b.hasAttribute('data-timer')){timerToggle();return}
+ if(b.dataset.drill!=null){drillStart(b.dataset.drill);render(true,'#dq');window.scrollTo(0,0);return}
+ if(b.hasAttribute('data-drillhome')){st.drill=null;if(location.hash==='#drill')render(true,'#pt');else location.hash='#drill';return}
+ if(b.dataset.dopt!=null){const d=st.drill,q=d.qs[d.i];if(d.picked!==null)return;d.picked=+b.dataset.dopt;if(d.picked===q.ans)d.score++;else d.wrong.push(q);render(true,'.qcard .result');return}
+ if(b.hasAttribute('data-dnext')){st.drill.i++;st.drill.picked=null;render(true,'#dq');return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='memo'){e.preventDefault();addMemo()}});
+// 시연용: 주소 끝에 ?demo를 붙이면 타이머가 1초에 1분씩 흐른다
+if(/[?&]demo\b/.test(location.search))st.tspeed=60;
+
 // ---------- 라우팅 ----------
 function parse(){
  let raw;try{raw=decodeURIComponent(location.hash.replace(/^#\/?/,''))}catch(e){return{p:'home',bad:true}}
@@ -691,6 +894,7 @@ function parse(){
  if(a[0]==='types'&&!a[1]&&DATA.types)return{p:'types',id:null};
  if(a[0]==='type'&&TYPE[a[1]])return{p:'types',id:a[1]};
  if(a[0]==='search')return{p:'search',q:a.slice(1).join('/')};
+ if(a[0]==='drill'&&DR&&(!a[1]||DRILLABLE.includes(SIT[a[1]])))return{p:'drill',id:a[1]||null};
  if(a[0]==='care'&&!a[1]&&DATA.care)return{p:'care'};
  return{p:'home',bad:true};
 }
@@ -710,11 +914,13 @@ function render(keepFocus,focusSel){
  else if(r.p==='types')h=typesPage(r.id);
  else if(r.p==='search')h=searchPage(r.q);
  else if(r.p==='care')h=carePage();
+ else if(r.p==='drill'){if(st.route!==location.hash){if(r.id)drillStart(r.id);else st.drill=null}h=drillPage()}
  else h=home(r.ch,r.bad?'요청한 화면을 찾지 못해 처음 화면을 보여 드립니다.':'');
  const routeKey=location.hash;
  const changed=st.route!==routeKey;
  st.prevRoute=r.p;st.route=routeKey;
  $('#app').innerHTML=h;
+ if(r.p==='sit'&&st.timer)applyDue();
  document.title=(r.p==='home'?'':($('#pt')?$('#pt').textContent+' - ':''))+M.title;
  requestAnimationFrame(()=>{
   if(focusSel){const f=$(focusSel)||$('#pt');if(f){if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','-1');f.focus({preventScroll:false})}return}
